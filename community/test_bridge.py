@@ -1,0 +1,197 @@
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+import bridge as b
+
+
+class TestBridge(unittest.TestCase):
+    def setUp(self):
+        self.db = {}
+        self.writes = []
+        self.enterContext(patch('bridge.api', self.call))
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+
+    def call(self, method, path, data=None, **params):
+        if path == 'spaces':
+            key = params['keys']
+            return {'results':[dict(id=key,key=key,homepageId='home')]}
+        if method == 'GET':
+            if path == 'pages':
+                return {'results':[p for p in self.db.values() if p['title']==params['title']
+                                   and p['spaceId']==params['space-id']]}
+            return self.db[path.split('/')[1]]
+        self.writes.append(method)
+        if method == 'POST':
+            self.assertNotIn('version', data)
+            data.update(id=str(len(self.db)+1), version={'number':1})
+        else:
+            self.assertEqual(data['version']['number'], self.db[data['id']]['version']['number']+1)
+        data['body'] = {'storage':data['body']}
+        self.db[data['id']] = data
+        return data
+
+    def test_repeat_and_change(self):
+        b.sync('plan')
+        self.assertFalse(self.writes)
+        b.sync('apply')
+        self.assertEqual(len(self.db),len(b.INDEX))
+        self.assertEqual(self.db['2']['parentId'],'1')
+        self.writes.clear()
+        b.sync('apply')
+        self.assertFalse(self.writes)
+        render = b.render
+        with patch('bridge.render',lambda s,m: render(s,m)+('!' if s=='wave' else '')):
+            b.sync('apply')
+            b.sync('apply')
+        self.assertEqual(self.writes,['PUT'])
+
+    def test_manual_and_unmanaged(self):
+        b.sync('apply')
+        self.writes.clear()
+        self.db['1']['version']['number'] += 1
+        with self.assertRaises(RuntimeError):
+            b.sync('apply','roster.example.json')
+        self.db['1']['body']['storage']['value']='unmanaged'
+        with self.assertRaises(RuntimeError):
+            b.sync('apply')
+        self.assertFalse(self.writes)
+
+    def test_roster(self):
+        with tempfile.NamedTemporaryFile(mode='w+') as f:
+            p = json.loads((b.ROOT/'roster.example.json').read_text())[0]
+            p['name']='<Alice>'
+            json.dump([p],f)
+            f.flush()
+            self.assertIn('&lt;Alice&gt;',b.roster(f.name))
+            p['joined']=['QG']
+            f.seek(0)
+            json.dump([p],f)
+            f.truncate()
+            f.flush()
+            with self.assertRaises(ValueError):
+                b.roster(f.name)
+
+    def test_markup(self):
+        for s in b.INDEX:
+            ET.fromstring('<r xmlns:ac="ac" xmlns:ri="ri">'+b.render(s,'roster.example.json')+'</r>')
+
+    def test_full(self):
+        b.sync('apply','roster.example.json')
+        b.sync('apply','roster.example.json')
+        self.assertEqual(len(self.writes),len(b.INDEX))
+
+    def test_provision(self):
+        with patch('bridge.api',return_value={'results':[]}) as api:
+            b.sync('provision')
+            self.assertEqual(sum(x.args[0]=='POST' for x in api.call_args_list),len(b.SPACES))
+
+    def test_selected_spaces(self):
+        b.sync('apply',selected=['QGR'])
+        self.assertEqual({r['spaceId'] for r in self.db.values()},{'QGR'})
+        b.verify(selected=['QGR'])
+
+    def test_protected_roster(self):
+        b.sync('apply')
+        b.sync('apply','roster.example.json')
+        self.assertEqual(self.writes.count('PUT'),1)
+        self.writes.clear()
+        b.sync('apply')
+        self.assertFalse(self.writes)
+        self.assertIn('Example Member',str(self.db))
+
+    def test_inventory_cursor(self):
+        with patch('bridge.api',side_effect=[
+            {'results':[{'id':'1','key':'QGR','name':'Theory'}],
+             '_links':{'next':'https://other.invalid/?cursor=next'}},
+            {'results':[]}]) as api:
+            self.assertEqual(list(b.inventory()),['QGR'])
+            api.assert_called_with('GET','spaces',limit=100,cursor='next')
+
+    def test_drift(self):
+        plan=b.sync('plan')
+        b.sync('apply',selected=['QG'])
+        self.writes.clear()
+        with self.assertRaises(RuntimeError):
+            b.sync('apply',approved=plan)
+        self.assertFalse(self.writes)
+
+    def test_local_management(self):
+        from members import update
+        with tempfile.TemporaryDirectory() as d:
+            file=b.Path(d)/'roster.json'
+            update(file,'add','Test Member',['QG'],'Visitor','RG')
+            update(file,'join','Test Member',['QG','QGR'])
+            update(file,'leave','Test Member',['QG'])
+            update(file,'review','Test Member',[])
+            row=json.loads(file.read_text())[0]
+            self.assertEqual(row['assigned'],[])
+            self.assertEqual(row['joined'],['QGR'])
+            self.assertTrue(row['reviewed'])
+            self.assertEqual(file.stat().st_mode & 0o777,0o600)
+            with self.assertRaises(ValueError):
+                update(file,'assign','Test Member',['BAD'])
+            self.assertEqual(json.loads(file.read_text())[0],row)
+
+    def test_interactive_launch(self):
+        with patch.dict(b.os.environ,{'QG_EMAIL':'test','QG_TOKEN':'mock'}), patch('bridge.inventory',return_value=b.SPACES), patch('builtins.input',return_value='PUBLISH'):
+            b.launch()
+            self.assertEqual(len(self.db),len(b.INDEX))
+
+    def test_gateway(self):
+        b.endpoint.cache_clear()
+        with patch('bridge.build_opener') as opener:
+            opener.return_value.open.return_value.__enter__.return_value.read.return_value='{"cloudId":"11111111-1111-1111-1111-111111111111"}'
+            self.assertEqual(b.endpoint(True),'https://api.atlassian.com/ex/confluence/11111111-1111-1111-1111-111111111111/wiki')
+            self.assertEqual(b.endpoint(False),b.SITE)
+        b.endpoint.cache_clear()
+
+    def test_embedded_publisher(self):
+        from bundle import build
+        import runpy
+        with tempfile.TemporaryDirectory() as d:
+            out=b.Path(d)/'qg_publish.py'
+            build(out)
+            app=runpy.run_path(str(out))
+            for slug in b.INDEX:
+                self.assertEqual(b.render(slug),app['render'](slug))
+            app['preview'](b.Path(d)/'preview.html',None)
+            self.assertNotIn('Example Member',(b.Path(d)/'preview.html').read_text())
+
+    def test_lesson_scope(self):
+        lessons=b.lesson_slugs()
+        self.assertEqual(len(lessons),28)
+        self.assertTrue(all(b.INDEX[s]!='QGM' for s in lessons))
+        for slug in lessons:
+            section=b.render(slug).split('<h2>Reproduce this calculation</h2>')[1]
+            for term in ['Source','Requirements','Expected output','Validation','Open question','aa39aa6','python3']:
+                self.assertIn(term,section)
+            self.assertEqual(section.count('<pre>'),2)
+        b.sync('apply','roster.example.json')
+        self.writes.clear()
+        untouched=[p for p in self.db.values() if p['spaceId']=='QGM']
+        for page in untouched:
+            page['version']['number'] += 3
+        b.update_lessons(plan_only=True)
+        b.update_lessons()
+        self.assertFalse(self.writes)
+
+    def test_restore_one_lesson(self):
+        b.sync('apply')
+        del self.db[next(i for i,row in self.db.items() if row['title']==b.title('seminar'))]
+        self.writes.clear()
+        # Keep generated IDs unique in the mock after dropping the seminar.
+        self.db['parked'] = dict(id='x',title='Independent notes',spaceId='QG')
+        with patch('builtins.input',return_value='PUBLISH'):
+            b.update_lessons(['QG'])
+        self.assertEqual(self.writes,['POST'])
+        self.assertEqual(self.db[str(len(self.db))]['parentId'],'1')
+
+    def test_lesson_no_spaces(self):
+        with patch('bridge.api',return_value={'results':[]}) as api:
+            with self.assertRaises(RuntimeError):
+                b.update_lessons()
+            self.assertTrue(all(c.args[0]=='GET' for c in api.call_args_list))

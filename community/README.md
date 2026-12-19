@@ -1,0 +1,70 @@
+# Quadratic Gravity · Research commons
+
+[Start at the blackboard](pages/commons.md) · [Paper I discussion](pages/paper.md) · [Opening seminar](pages/seminar.md) · [Stewardship](pages/management.md)
+
+This directory accompanies the [manuscript repository](https://github.com/joelbrownstein/quadratic-gravity) and [Overleaf project](https://www.overleaf.com/project/6aefb5e8dc9b295019a794b5). Based on the 18 December 2026 manuscript. The proposed tilt calculation extends Appendix A. Run python3 research/tilt.py with NumPy (tested with 2.3.5) to reproduce the finite sums in research/tilt-results.txt. The bridge itself needs only the standard library. No production simulation is included. Worked examples are independent teaching exercises. AI assisted in drafting the guides and publisher.
+
+| Key | Where to start | First contribution |
+|---|---|---|
+| QG | [Commons](pages/commons.md) | Challenge one claim |
+| QGR | [Quantum field theory](pages/theory.md) | Translate one coupling convention |
+| QGL | [Lattice field theory](pages/methods.md) | Reproduce a free-mode check |
+| QGB | [Gravitation](pages/gravity.md) | Estimate a waveform error floor |
+| QGC | [Cosmology](pages/universe.md) | Identify a matching assumption |
+| QGM | [Stewardship](pages/management.md) | Review assignments privately |
+
+## Update the calculation lessons
+
+Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v2.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. On a complete installation of the prior 35-page release expect 28 updates and zero creates. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
+
+For a full first deployment, including provisioning and directory setup, select `launch` explicitly. For future maintenance, rebuild from these Markdown pages so a previous publisher cannot revert the new sections. The sample commands are teaching content only. Publishing never executes them.
+
+## Publish the teaching collection
+
+From the repository root on macOS, run `bash Publish-QG.command`. On other systems use Python 3.11 or newer in this directory and run `python3 bridge.py launch`. The full launcher prompts for the account email and token if unset. The target is fixed to [the QG wiki](https://quadratic-gravity.atlassian.net/wiki). The token stays in the local process. Keep tokens out of chat, Git and command arguments.
+
+For a [scoped token](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/), use read:space:confluence and read:page:confluence for planning. Add write:page:confluence for publication. Only provisioning uses write:space:confluence. The account also needs site permissions. The client looks up the tenant cloud ID and uses the Atlassian API gateway for scoped tokens. Unscoped site tokens use the tenant endpoint. For unattended runs provide QG_EMAIL, QG_TOKEN and QG_SCOPED (1 for scoped, 0 for site token) through your secret manager.
+
+| Operation from community/ | Effect |
+|---|---|
+| python3 bridge.py preview | Build preview.html offline |
+| python3 bridge.py inventory | Read visible configured keys and space IDs |
+| python3 bridge.py plan | Report missing spaces and proposed page operations |
+| python3 bridge.py provision | Request missing spaces with site defaults |
+| python3 bridge.py apply | Preflight and write changed guides |
+| python3 bridge.py verify | Fail if managed guides would need another write |
+| python3 bridge.py launch --space QGR | Interactively publish just one teaching space |
+
+A missing key may mean insufficient visibility. Run the inventory with a steward account. Space creation through the [v2 API](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-space/) requires a site using role-based access control. Otherwise create the keys in spaces.json in Confluence and rerun. Review access after creation. Existing keys are reused without renaming or replacing homepages. The bridge does not delete content, grant access or invite members.
+
+## QGM register
+
+The initial sync creates a directory template without personal information. Public runs preserve an existing roster. Restrict QGM to authorized stewards and check guest visibility before loading a private register. Keep the file outside your checkout. The example below uses a fictional member. Replace the example with a preferred name and approved interests. These records track community participation independently of Atlassian permissions.
+
+    python3 members.py add "Example Member" QG QGR --role "Visitor" --interests "Renormalization"
+    python3 members.py join "Example Member" QGR
+    python3 members.py assign "Example Member" QGL
+    python3 members.py profile "Example Member" --interests "RG and lattice methods"
+    python3 members.py leave "Example Member" QGL
+    python3 members.py review "Example Member"
+    python3 bridge.py launch --space QGM --members ~/.qg/members.json
+
+Join moves an assignment to the joined column. Review records the local date. Editing a profile or assignment resets the review date. The editor replaces the JSON file atomically with mode 0600. For departures remove the row in the private JSON file and republish. Previous Confluence versions may retain data. Verify site retention controls separately.
+
+## GitHub Actions
+
+After merging to main, create a protected confluence environment with secrets QG_EMAIL and QG_TOKEN and environment variable QG_SCOPED. Use the QG community manual workflow. Run plan, apply and verify in order. GitHub Actions never loads the private register. Review the code before granting secrets. Public workflow logs can expose space names and page IDs. Prefer local deployment if these are sensitive. Avoid concurrent local and hosted writes.
+
+## Updates and recovery
+
+The [page API](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/) matches an exact title and space. The footer identifies a source slug, desired digest and expected revision. A manual revision or unrelated page with that title blocks preflight. The marker protects against routine collisions and does not authenticate authors. Never edit a managed page in the web editor. Put meeting notes, questions and discussions in native child pages. Unpublished editor drafts cannot be protected by a published version check.
+
+Resolve a collision by reviewing both versions, saving human work separately and choosing a unique guide title. Renaming a guide in Git creates a fresh lookup. The former page stays in place. The launcher checks the plan again before writing. Sequential API writes are not transactional. After an interruption run plan again and inspect the most recent page. To roll back a change, revert the source and reapply. Archive unwanted pages manually after checking children. Verify compares managed revisions and digests. Inspect actual links and formatting after initial deployment.
+
+## Add a lesson
+
+Add the filename stem in spaces.json under its space after the overview, then add pages/STEM.md. Use lowercase letters for stems. Supported markup includes a leading H1, H2 headings, single-line paragraphs, hyphen bullets, plain fenced blocks, HTTPS links and sibling Markdown links. Course indexes are generated automatically. The interactive e-fold slider is specific to the offline reader. The Confluence page has the equivalent numerical examples. Test with `python3 -m unittest -v`, then build the preview. Unpublished changes should stay in a branch until reviewed.
+
+## Single-file distribution
+
+Run `python3 bundle.py ~/Downloads/qg_publish.py` from community/ to rebuild the standalone publisher from the checked-out lessons, space list, reader and bridge. It includes no private directory. Run `python3 ~/Downloads/qg_publish.py` for interactive publication or append `preview` for offline reading. Rebuild after source changes. Use only one publisher version for a given rollout to avoid restoring earlier content.

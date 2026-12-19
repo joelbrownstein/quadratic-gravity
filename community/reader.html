@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadratic Gravity · Teaching collection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f37;background:#faf8f1;font:18px/1.63 Georgia,serif}header,nav,small,h2,td,th,button,input,footer,.lab{font-family:system-ui,sans-serif}
+header{background:#122e38;color:#fcfbf5;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:2}
+header a{text-decoration:none;color:white;font-weight:600;font-size:20px;letter-spacing:-.4px}header i{color:#ffb476;font-family:Georgia;font-weight:400;font-size:26px;margin-right:14px}header small{font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.wrap{max-width:1440px;margin:auto;display:grid;grid-template-columns:305px minmax(0,1fr)}nav{font-size:14px;background:#eeefe8;padding:30px 20px 60px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}
+input[type=search]{width:100%;border-radius:6px;border:1px solid #a8b8b4;background:#fffefb;padding:12px;font-size:14px;color:#142f37;margin-bottom:18px}
+nav a{color:inherit;display:block;text-decoration:none;padding:7px 10px;line-height:1.35;border-radius:5px}nav a:hover{background:#dee6e2}nav a.active{background:#145b56;color:white}nav details{border-top:1px solid #ced8d1;padding:8px 0}summary{cursor:pointer;font-weight:600;line-height:1.45;padding:6px 1px}nav details a{margin-left:12px;font-size:13px}summary b{font-size:11px;color:#146960;letter-spacing:1px}main{width:100%;max-width:915px;padding:46px clamp(25px,6vw,86px) 90px;margin:auto;align-self:start;min-width:0}
+article small{color:#9b4b21;font:600 12px/1.4 system-ui;letter-spacing:1.3px;text-transform:uppercase}article small a{text-decoration:none;color:inherit}article{overflow-wrap:anywhere}h1{font-weight:400;letter-spacing:-1.3px;font-size:clamp(34px,4.6vw,55px);line-height:1.09;margin:.42em 0 .6em}h1+p{font-size:1.16em;line-height:1.55;color:#2d5355}h2{font-size:21px;line-height:1.22;margin-top:1.8em;border-top:1px solid #d9d9c7;padding-top:1em}
+a{color:#006457;text-underline-offset:3px;text-decoration-thickness:1px}li{margin:10px 0}ul{padding-left:22px}li::marker{color:#ad5422}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#e5efec;color:#11463f;border-left:3px solid #12716a;font:15px/1.6 ui-monospace,monospace}
+table{font:14px/1.4 system-ui;border-collapse:collapse;display:block;overflow:auto}td,th{padding:10px;text-align:left;border-bottom:1px solid #d3dace;min-width:77px}th{color:white;background:#145b56}footer{border-top:2px solid #b45b2e;padding-top:17px;margin-top:54px;display:flex;justify-content:space-between;font-size:14px;gap:16px}
+button{border-radius:5px;background:#f9f3e4;color:#142f37;padding:8px 12px;border:0;cursor:pointer;display:none}.lab{margin:24px 0;background:#123440;color:#fff;padding:22px;border-radius:8px;font-size:15px}.lab input{width:100%;accent-color:#ffbf7a}.lab output{display:block;color:#ffcf91;font:23px/1.45 Georgia}.lab span{display:block;font-size:12px;opacity:.84}#empty{font-size:13px}
+@media(max-width:800px){.wrap{display:block}nav{display:none;position:fixed;inset:72px 0 0;z-index:1}nav.open{display:block}header small{display:none}button{display:block}main{padding:26px 20px 60px}header a{font-size:17px}body{font-size:17px}}
+@media print{header,nav,footer,button{display:none!important}.wrap,article{display:block!important}article{break-before:page}main{padding:0}}
+</style>
+<header><a href="#commons"><i>R²</i>Quadratic Gravity</a><small>Graduate seminars &nbsp; / &nbsp; Research notes</small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
+<div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all lessons"><p id="empty" hidden>No matching lesson</p><!--NAV--></nav><main><!--PAGES--></main></div>
+<script>
+const nav=document.querySelector('nav'), menu=document.querySelector('#menu'), search=document.querySelector('#search'), links=[...nav.querySelectorAll('a')], articles=[...document.querySelectorAll('article')];
+function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'Close':'Browse'}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+function filter(){
+ const terms=search.value.toLowerCase().trim().split(/\s+/);
+ links.forEach(a=>{const content=document.getElementById(a.hash.slice(1)).textContent.toLowerCase();a.hidden=!terms.every(t=>content.includes(t));a.style.display=a.hidden?'none':''});
+ nav.querySelectorAll('details').forEach(d=>{d.hidden=!d.querySelector('a:not([hidden])');d.open=search.value? !d.hidden:!!d.querySelector('.active')});
+ document.querySelector('#empty').hidden=links.some(a=>!a.hidden)
+}
+function view(){
+ const page=articles.find(p=>'#'+p.id===location.hash)||articles[0];
+ articles.forEach(p=>p.hidden=p!==page);links.forEach(a=>a.classList.toggle('active',a.hash==='#'+page.id));
+ search.value='';filter();toggle(false);window.scrollTo(0,0);document.title=page.querySelector('h1').textContent+' · QG';
+}
+search.oninput=filter;nav.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
+window.addEventListener('hashchange',view);view();
+const panel=document.createElement('div');panel.className='lab';
+panel.innerHTML='<label for="efolds">E-folds remaining at horizon exit</label><input id="efolds" type="range" min="45" max="65" value="55"><output for="efolds"></output><span>Leading large-N approximation · Illustrative model values</span>';
+document.querySelector('#inflation pre:nth-of-type(2)').after(panel);
+const slider=panel.querySelector('input');slider.oninput=()=>{let n=+slider.value;panel.querySelector('output').textContent='N = '+n+'     ·     nₛ ≈ '+(1-2/n).toFixed(4)+'     ·     r ≈ '+(12/n**2).toFixed(5)};slider.oninput();
+</script></html>

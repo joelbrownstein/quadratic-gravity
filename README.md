@@ -6,6 +6,12 @@ For a student-facing introduction to the accompanying research workbook, start w
 
 The latest W4 calculation validates the [interval connecting the sharp front and late-time waveform](notes/WEYL_RINGDOWN_TIME_BRIDGE.md), with overlapping reconstructions and an explicit numerical floor for the weak middle interval. It builds on the [sharp null-particle-passage derivation](notes/WEYL_RINGDOWN_NULL_FRONT.md). These remain finite-radius auxiliary-field benchmarks; the metric observable and flux program is tracked in the [Weyl ringdown roadmap](notes/WEYL_RINGDOWN_ROADMAP.md).
 
+## Quadratic Gravity Commons
+
+Begin with the [six-meeting seminar](community/pages/course.md) or browse the [teaching spaces](community/README.md). The [renormalization sequence](community/pages/theory.md) leads from power counting to the proposed [perfect-square vertex test](community/pages/identity.md). Other entry points include [Starobinsky inflation](community/pages/scalaron.md) and a [finite-radius tidal-response exercise](community/pages/observer.md) using the W4 data in this repository.
+
+The teaching material is independent of the TeX build. Run `bash Publish-QG.command` for the interactive Confluence preflight. See the [publishing instructions](community/README.md) for access, deployment and private roster management.
+
 ## Start on Overleaf
 
 1. In Overleaf, choose **New Project → Upload Project**.

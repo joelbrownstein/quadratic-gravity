@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Example Member",
+    "role": "Visitor",
+    "interests": "Quadratic gravity, renormalization, alternative approaches",
+    "assigned": ["QG","QGR"],
+    "joined": [],
+    "reviewed": null
+  }
+]
