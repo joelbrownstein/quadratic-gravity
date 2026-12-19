@@ -3,6 +3,8 @@ What changes when the action for gravity contains the square of the curvature? T
 
 Follow the [six-meeting graduate seminar](course.md), or enter through a field below. To bring a puzzle directly to Joel, use the [question notebook](questions.md).
 
+Explore the [annotated bibliography](refsqg.md) by field, then follow any citation back to its first use in the manuscript.
+
 ## Choose a seminar
 - [Quantum field theory and renormalization](theory.md) — How can a theory become easier to calculate at high energy and harder to interpret?
 - [Lattice field theory and scientific computing](methods.md) — What would convince you that a numerical universe has forgotten its grid?

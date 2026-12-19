@@ -13,8 +13,21 @@ table{font:14px/1.4 system-ui;border-collapse:collapse;display:block;overflow:au
 button{border-radius:5px;background:#f9f3e4;color:#142f37;padding:8px 12px;border:0;cursor:pointer;display:none}.lab{margin:24px 0;background:#123440;color:#fff;padding:22px;border-radius:8px;font-size:15px}.lab input{width:100%;accent-color:#ffbf7a}.lab output{display:block;color:#ffcf91;font:23px/1.45 Georgia}.lab span{display:block;font-size:12px;opacity:.84}#empty{font-size:13px}
 @media(max-width:800px){.wrap{display:block}nav{display:none;position:fixed;inset:72px 0 0;z-index:1}nav.open{display:block}header small{display:none}button{display:block}main{padding:26px 20px 60px}header a{font-size:17px}body{font-size:17px}}
 @media print{header,nav,footer,button{display:none!important}.wrap,article{display:block!important}article{break-before:page}main{padding:0}}
+
+article[id^=refs] p:has(>strong){margin:1.6em 0 .3em;line-height:1.4;color:#143c43}
+article[id^=refs] p:has(>strong)+p{margin:.25em 0}
+article[id^=refs] p:has(>strong)+p+p{font:14px/1.6 system-ui;margin:.5em 0 1.25em}
+article[id^=refs] p{scroll-margin-top:95px}
+#catalog{background:#e5eee9;border-top:3px solid #247368;padding:18px;margin:22px 0;font:15px/1.5 system-ui}
+#catalog label{display:block;font-weight:600;margin-bottom:6px}
+#catalog input{margin:0 0 10px}
+#catalog select{font:inherit;padding:6px;color:inherit;background:white;border:1px solid #a8b8b4;border-radius:4px;margin:0 6px 6px 0;max-width:100%}
+#catalog output{display:block;color:#305852;margin-top:8px}
+#results{max-height:22rem;overflow:auto}
+#results a{display:block;padding:12px 0;border-bottom:1px solid #c5d6ce}
+#results a span{display:block;color:#784326;font-size:12px}
 </style>
-<header><a href="#commons"><i>R²</i>Quadratic Gravity</a><small>Graduate seminars &nbsp; / &nbsp; Research notes</small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
+<header><a href="#commons"><i>R²</i>Quadratic Gravity</a><small><a href="#refsqg">Bibliography ↗</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
 <div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all lessons"><p id="empty" hidden>No matching lesson</p><!--NAV--></nav><main><!--PAGES--></main></div>
 <script>
 const nav=document.querySelector('nav'), menu=document.querySelector('#menu'), search=document.querySelector('#search'), links=[...nav.querySelectorAll('a')], articles=[...document.querySelectorAll('article')];
@@ -27,10 +40,40 @@ function filter(){
  document.querySelector('#empty').hidden=links.some(a=>!a.hidden)
 }
 function view(){
- const page=articles.find(p=>'#'+p.id===location.hash)||articles[0];
+ const anchor=document.getElementById(location.hash.slice(1));
+ const page=anchor?.closest('article')||articles[0];
  articles.forEach(p=>p.hidden=p!==page);links.forEach(a=>a.classList.toggle('active',a.hash==='#'+page.id));
  search.value='';filter();toggle(false);window.scrollTo(0,0);document.title=page.querySelector('h1').textContent+' · QG';
+ if(anchor && anchor!==page)anchor.scrollIntoView()
 }
+function fold(text){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+const library=[...document.querySelectorAll('article[id^="refs"] p > strong')].map(title=>{
+ const item=title.parentElement, prompt=item.nextElementSibling, info=prompt.nextElementSibling;
+ const key=info.querySelector('a').textContent, space=item.closest('article').id.slice(4).toUpperCase();
+ const level=info.textContent.split(' · ').pop();
+ let heading=item.previousElementSibling;
+ while(heading && heading.tagName!=='H2')heading=heading.previousElementSibling;
+ item.id='paper-'+key;
+ return {key,space,level,title:title.textContent,id:item.id,text:fold([key,heading?.textContent,title.textContent,prompt.textContent,info.textContent,...Array.from(info.querySelectorAll('a'),a=>decodeURIComponent(a.href))].join(' '))}
+});
+const catalog=document.createElement('section');catalog.id='catalog';
+catalog.innerHTML='<label for="lookup">Find a paper</label><input id="lookup" type="search" placeholder="Author, title, topic, DOI or arXiv ID"><select id="group" aria-label="Field"><option value="">All fields</option></select><select id="level" aria-label="Prior review"><option value="">All review levels</option></select><output aria-live="polite"></output><div id="results"></div>';
+document.querySelector('#refsqg h1+p').after(catalog);
+const group=catalog.querySelector('#group'),level=catalog.querySelector('#level'),lookup=catalog.querySelector('#lookup'),results=catalog.querySelector('#results');
+for(const space of new Set(library.map(r=>r.space)))group.add(new Option(space,space));
+for(const check of ['Text','Abstract','Record'])level.add(new Option(check,check));
+function findPapers(){
+ const words=fold(lookup.value).trim().split(/\s+/);
+ const found=library.filter(r=>(!group.value||group.value===r.space)&&(!level.value||level.value===r.level)&&words.every(word=>r.text.includes(word)));
+ catalog.querySelector('output').textContent=found.length+' of '+library.length+' readings';
+ results.replaceChildren();
+ for(const r of found){
+  const a=document.createElement('a'),tag=document.createElement('span');
+  a.href='#'+r.id;tag.textContent=r.space+' · '+r.key+' · '+r.level;a.append(tag,r.title);results.append(a)
+ }
+ results.scrollTop=0;
+}
+lookup.oninput=group.onchange=level.onchange=findPapers;findPapers();
 search.oninput=filter;nav.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
 window.addEventListener('hashchange',view);view();
 const panel=document.createElement('div');panel.className='lab';

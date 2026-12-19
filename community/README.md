@@ -13,9 +13,13 @@ This directory accompanies the [manuscript repository](https://github.com/joelbr
 | QGC | [Cosmology](pages/universe.md) | Identify a matching assumption |
 | QGM | [Stewardship](pages/management.md) | Review assignments privately |
 
+## Update the annotated bibliography
+
+Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v3.py bibliography`. The default command still targets calculations.
+
 ## Update the calculation lessons
 
-Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v2.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. On a complete installation of the prior 35-page release expect 28 updates and zero creates. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
+Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v3.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
 
 For a full first deployment, including provisioning and directory setup, select `launch` explicitly. For future maintenance, rebuild from these Markdown pages so a previous publisher cannot revert the new sections. The sample commands are teaching content only. Publishing never executes them.
 

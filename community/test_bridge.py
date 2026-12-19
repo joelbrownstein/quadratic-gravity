@@ -161,6 +161,29 @@ class TestBridge(unittest.TestCase):
             app['preview'](b.Path(d)/'preview.html',None)
             self.assertNotIn('Example Member',(b.Path(d)/'preview.html').read_text())
 
+    def test_bibliography_scope(self):
+        self.assertEqual(len(b.bibliography_slugs()),10)
+        b.update_bibliography(plan_only=True)
+        self.assertFalse(self.writes)
+        with patch('builtins.input',return_value=''):
+            b.update_bibliography()
+        self.assertFalse(self.writes)
+        with patch('builtins.input',return_value='PUBLISH'):
+            b.update_bibliography(['QGR'])
+        self.assertEqual(self.writes,['POST','POST'])
+        self.assertEqual(self.db['2']['parentId'],'1')
+        with patch('builtins.input',return_value='PUBLISH'):
+            b.update_bibliography()
+        self.assertEqual(len(self.db),10)
+        self.assertFalse(any(row['spaceId']=='QGM' for row in self.db.values()))
+        self.writes.clear()
+        b.update_bibliography()
+        self.assertFalse(self.writes)
+        self.db['2']['version']['number'] += 1
+        with self.assertRaises(RuntimeError):
+            b.update_bibliography()
+        self.assertFalse(self.writes)
+
     def test_lesson_scope(self):
         lessons=b.lesson_slugs()
         self.assertEqual(len(lessons),28)

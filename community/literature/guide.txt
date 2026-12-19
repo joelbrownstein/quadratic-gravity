@@ -1,0 +1,109 @@
+# QG | Three routes into quadratic gravity | course
+Stelle:1978 | A L19 | Which extra poles can a static weak-field measurement distinguish? Sketch the potential before choosing any masses.
+Salvio:2018 | T L20 | Make a two-column dictionary between the review’s curvature coefficients and the conventions of the manuscript.
+HoldomRen:2016 | R | At which scale does the weak-coupling description in the proposed scenario cease to be a safe guide?
+
+# QGR | Counterterms and the sign of the flow | basis
+Stelle:1977ry | A L20 | Which counterterms does the power count permit? Identify the extra argument needed to constrain their form.
+FradkinTseytlin:1982 | R L20 | Write the coupling and its reciprocal side by side. How does the apparent sign of the beta function change?
+Avramidi:1985ki | A L20 | What is held fixed when the ultraviolet limit is taken in the two-coupling plane?
+Avramidi:Thesis | T L72 | In §4.4, separate the flat-background tachyon condition from positivity of the Euclidean action.
+BarkerGlavan:2026 | T L51 | In the Hamiltonian count, which constraints would be lost by imposing a conformal ansatz at the outset?
+
+# QGR | What does an experiment call running? | debate
+Buccio:2024 | T L21 | Identify the momentum being varied and the object from which the logarithm is extracted.
+KawaiOhta:2025 | T L21 | Reproduce the comparison with subtraction-scale running. Which parameters have to be converted?
+BuccioGauge:2025 | T L21 | Vary the gauge choice on paper. Which intermediate coefficients would need to cancel from an observable?
+SalvioStrumiaVitti:2026 | T L21 | Mark the loop momentum regions separately. Which logarithm could be mistaken for a UV effect?
+
+# QGR | The perfect square and its nearest neighbours | identity
+Holdom:2023 | R L22 | List the independent couplings of the scalar model before imposing a square.
+Holdom:2024 | R L22 | What are the external states and boundary conditions in the probability calculation?
+Anderson:2026 | T L22 | Read §§5–6. Translate the field normalization and the perfect-square restriction before comparing any vertices.
+Holdom:2026UVIR | T L52 | Which scale dependence would survive a change of box size at fixed physical momentum?
+Tseytlin:2023 | A L58 | Compare cubic interactions and external states before applying a conclusion about the quartic model to the square.
+
+# QGR | States and reconstruction | poles
+Arici:2018 | R L23 | Which test functions and propagator enter the reflection-positivity test?
+HawkingHertog:2002 | R L23 | Identify the boundary data integrated out in the proposed prescription.
+Holdom:2024Ghosts | R | Which degrees of freedom survive the reduction used to compute the spectrum?
+Salvio:2024 | R L23 | How would one define the same correlation function in this choice of measure?
+Bateman:2026 | R L23 | What interaction would test whether the proposed parity survives coupling to another sector?
+Buoninfante:2026Partner | T L59 | Which threshold matters for mixing? State the additional probability test that would still be needed.
+
+# QGL | Sampling the lattice | sampling
+Albergo:2019 | T A12 | Write the acceptance ratio for an independent proposal. How would you detect missing support?
+DelDebbio:2021 | A A13 | Include training in the cost. How many independent configurations would repay it?
+Ye:2025 | T A21 | Which files would a second group need to reproduce one point on our scaling plot?
+
+# QGL | Inference and calibration | paper
+Cranmer:2020 | R L28 | Draw the simulator, latent variables, observations and learned quantities before proposing a network.
+Talts:2018 | A L28 | Construct a prior-predictive rank test. Which failure could averaging across parameter space hide?
+Linhart:2023 | T A16 | Where in observation space would a local test be most informative after global calibration passes?
+Piras:2024 | T A17 | How would you separately validate a posterior contour and the evidence for a model?
+Lee:2026Null | T A18 | In a mock generated at the null, how often does a fitted interval move away from the input?
+
+# QGL | Emulators as controlled approximations | matching
+PirasMancini:2023 | A L28 | Which gradients would you compare with a finite-difference solver before sampling?
+Jense:2024 | T A14 | List the solver settings and parameter boundaries that must travel with a trained model.
+SaezCasares:2023 | T A15 | Which reference spectrum enters the predicted boost? What happens outside the training family?
+Rogers:2019 | T A19 | Where should the next expensive simulation be placed if the likelihood peak lies near an edge?
+Ho:2022 | A A20 | Reserve a high-resolution run. How would you separate resolution bias from interpolation error?
+
+# QGB | Horizons, radiance and entropy | horizon
+Penrose:1965 | R B31 | Which hypothesis about trapped surfaces would need checking for an alternative compact object?
+HartleHawking:1976 | R B7 | Track the continuation across the horizon. Where does the temperature enter?
+GibbonsHawking:1977 | R B9 | Specify the boundary ensemble before evaluating the Euclidean action.
+Wald:1993 | R B25 | What derivative of the Lagrangian changes when a curvature-squared term is added?
+GibbonsHawkingPerry:1978 | R B15 | Which metric variation lowers the Euclidean action, and how does the proposed contour treat it?
+GrossPerryYaffe:1982 | R B17 | Distinguish the thermal negative mode from the conformal-factor problem.
+
+# QGB | Existence, stability and the exterior solution | branches
+Lu:2015 | R B21 | Which horizon data must be adjusted to obtain the intended asymptotics?
+HeldZhang:2023 | T L56 | Locate the perturbation boundary conditions. Which sign of the frequency signals growth in that convention?
+AntoniouGualtieriPani:2025 | R | Which modes could be matched across two branches at fixed mass?
+AntoniouGualtieriPani:2026 | R | Over which parameter range could a deviation be smaller than a perturbative estimate?
+
+# QGB | Interior proposals and boundary conditions | holes
+HoldomRen:2017 | R B23 | Which near-centre condition changes the exterior matching problem?
+AydemirHoldomRen:2020 | R | What mass distribution would you need before deriving a population constraint?
+Holdom:2020LIGO | R | Which interior assumption enters the delayed signal at the detector?
+Tzanavaris:2024 | R B29 | Sketch the proposed extension. Which surfaces and observables are identified by the symmetry?
+LiuPowerballs:2025 | T L57 | Read §§6.2–7. What remains to be shown about matching a conformal core to the exterior?
+
+# QGB | From a mode to a catalog constraint | wave
+LVK:GWTC5 | R | What are the selection rules and release status of this event sample?
+LVK:GWTC5Tests | R | Which parameterized test has a waveform interpretation compatible with the proposed model?
+LVK:GW250114Masses | R | Which inferred masses and spins feed the area comparison?
+LVK:GW250114Spectroscopy | R | How much data overlap is there with the area test on the same event?
+
+# QGC | From curvature to a scalar | scalaron
+Starobinsky:1980 | R L19 | Write down the assumptions on homogeneity and matter before comparing with the modern scalar potential.
+DeFeliceTsujikawa:2010 | T L19 | Under what conditions is the change of variable from R to the derivative of f invertible?
+HuSawicki:2007 | R L26 | How do the large-curvature assumptions differ from the inflationary example?
+
+# QGC | The initial state and its contour | universe
+HartleHawking:1983 | R H7 | What boundary data label the wave function, and what is summed over?
+HartleHawkingHertog:2008 | T H8 | Identify the criterion for a history to admit a classical interpretation.
+Feldbrugge:2017 | A H13 | Which contour and perturbation boundary condition lead to the proposed objection?
+Dorronsoro:2017 | A H13 | Redraw the integration path alongside the preceding one. Where do their assumptions diverge?
+
+# QGC | Time, histories and anisotropy | universe
+HartleHertog:2012 | T H9 | On each side of the bounce, in which direction do fluctuations grow?
+Hartle:2013Arrow | T H10 | Which boundary condition selects the arrow associated with records?
+HartleHertog:2015 | T H11 | What replaces a single classical trajectory across a quantum region?
+KantowskiSachs:1966 | R H12 | How many independent scale factors are needed once isotropy is relaxed?
+
+# QGC | The de Sitter saddle under scrutiny | inflation
+Liu:2026 | T H14 | Separate the proposed onset of inflation from a computed probability for the initial state.
+Shinn:2026 | R L27 | Identify the precise assumption challenged in the comment and locate it in the original paper.
+LiuAfshordi:2026 | T L27 | Which term must be differentiated when the Euler coupling runs with the saddle scale?
+Boyle:2026 | R L27 | What early-time boundary condition would distinguish this radiation history from inflation?
+
+# QGC | What expansion data can identify | cosmos
+Alam:2021 | R L26 | Which distance ratios depend on the assumed sound horizon?
+DESI:2025DR2 | T L26 | Separate the geometric measurements from the external data used in the cosmological fit.
+DESI:2026AP | T L26 | Identify overlapping samples with DR2 BAO before multiplying likelihoods.
+Gonzalez:2026 | R | Which scale dependence could growth information distinguish at fixed background expansion?
+FangHuLewis:2008 | A A11 | How are perturbations evolved through the phantom divide?
+Holdom:2026NegativeMass | T L64 | What averaging assumptions would be required to compare this inhomogeneous model with a homogeneous fit?

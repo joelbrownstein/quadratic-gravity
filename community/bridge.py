@@ -103,6 +103,8 @@ def render(slug, members=None, local=False):
         elif line and line.split(' · ',1)[0] in {'Validation','Requirements','Source','Open question'} and ' · ' in line:
             label,rest = line.split(' · ',1)
             out.append('<p><strong>'+label+'</strong> · '+inline(rest,local)+'</p>')
+        elif slug.startswith('refs') and re.match(r'^.+ \(\d{4}\) · ',line):
+            out.append('<p><strong>'+inline(line,local)+'</strong></p>')
         elif line == 'Expected output':
             out.append('<p><strong>Expected output</strong></p>')
         elif line:
@@ -223,11 +225,18 @@ def lesson_slugs():
             '## Reproduce this calculation' in source(s)}
 
 
-def sync(mode, members=None, selected=None, approved=None, lessons=False):
-    targets = lesson_slugs() if lessons else set(INDEX)
+def bibliography_slugs():
+    return {s for s,k in INDEX.items() if k != 'QGM' and
+            (s == SPACES[k][1] or s == 'refs'+k.lower())}
+
+
+def sync(mode, members=None, selected=None, approved=None, lessons=False, bibliography=False):
+    if lessons and bibliography:
+        raise ValueError('Choose one scope')
+    targets = bibliography_slugs() if bibliography else lesson_slugs() if lessons else set(INDEX)
     bodies = {s:render(s,members) for s in targets if not selected or INDEX[s] in selected}
     if not bodies:
-        raise ValueError('No matching lessons in selected spaces')
+        raise ValueError('No matching pages in selected spaces')
     spaces, jobs, conflicts = {}, [], []
     for k, (name,*pages) in SPACES.items():
         if not any(slug in bodies for slug in pages):
@@ -313,8 +322,8 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False):
 
 
 
-def verify(members=None, selected=None, lessons=False):
-    jobs = sync('plan',members,selected,lessons=lessons)
+def verify(members=None, selected=None, lessons=False, bibliography=False):
+    jobs = sync('plan',members,selected,lessons=lessons,bibliography=bibliography)
     if any(op != 'SKIP' for op,*_ in jobs):
         raise RuntimeError('Remote differences remain. Review the plan before reapplying.')
     print('Verified',len(jobs),'page revisions. No updates pending.')
@@ -336,16 +345,25 @@ def credentials():
 
 
 def update_lessons(selected=None, plan_only=False):
-    print('Calculation lessons only. Existing spaces. No management or roster changes.')
-    jobs = sync('plan',selected=selected,lessons=True)
+    update_pages(selected,plan_only,lessons=True)
+
+
+def update_bibliography(selected=None, plan_only=False):
+    update_pages(selected,plan_only,bibliography=True)
+
+
+def update_pages(selected,plan_only,**scope):
+    print('Bibliographies and academic overviews.' if scope.get('bibliography') else 'Calculation lessons only.',
+          'Existing spaces. No management or roster changes.')
+    jobs = sync('plan',selected=selected,**scope)
     counts = {op:sum(j[0]==op for j in jobs) for op in ('CREATE','UPDATE','SKIP')}
     print('  '.join(f'{op} {n}' for op,n in counts.items()))
     if plan_only or not (counts['CREATE'] or counts['UPDATE']):
         return
-    if input('Type PUBLISH to upsert the reviewed lessons, or Enter to stop: ').strip() != 'PUBLISH':
+    if input('Type PUBLISH to upsert the reviewed pages, or Enter to stop: ').strip() != 'PUBLISH':
         return
-    sync('apply',selected=selected,approved=jobs,lessons=True)
-    verify(selected=selected,lessons=True)
+    sync('apply',selected=selected,approved=jobs,**scope)
+    verify(selected=selected,**scope)
 
 
 def launch(members=None, selected=None):
@@ -377,7 +395,7 @@ def launch(members=None, selected=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', nargs='?', default='lessons', choices=['lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
+    parser.add_argument('mode', nargs='?', default='lessons', choices=['bibliography','bibliography-plan','lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
     parser.add_argument('--members',help='Private roster JSON outside the checkout')
     parser.add_argument('--space',action='append',choices=list(SPACES),help='Repeat to narrow a remote sync')
     parser.add_argument('--out',default='preview.html')
@@ -388,6 +406,10 @@ def main():
         if args.members:
             parser.error('The lesson update excludes member data.')
         update_lessons(args.space,plan_only=args.mode=='lesson-plan')
+    elif args.mode in ('bibliography','bibliography-plan'):
+        if args.members or 'QGM' in (args.space or []):
+            parser.error('The bibliography update excludes QGM and member data.')
+        update_bibliography(args.space,plan_only=args.mode=='bibliography-plan')
     elif args.mode == 'preview':
         preview(args.out,args.members)
     elif args.mode == 'inventory':

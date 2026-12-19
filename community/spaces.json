@@ -1,8 +1,8 @@
 {
-  "QG": ["Quadratic Gravity Commons", "commons", "course", "seminar", "questions"],
-  "QGR": ["Quantum Field Theory and Renormalization", "theory", "counting", "basis", "running", "flow", "identity", "debate", "effective", "poles"],
-  "QGL": ["Lattice Field Theory and Scientific Computing", "methods", "lattice", "paper", "tilt", "sampling"],
-  "QGB": ["Gravitation and Compact Objects", "gravity", "holes", "horizon", "branches", "scales", "wave", "observer"],
-  "QGC": ["Cosmology and the Quantum Universe", "universe", "scalaron", "inflation", "reheating", "cosmos", "matching"],
+  "QG": ["Quadratic Gravity Commons", "commons", "course", "seminar", "questions", "refsqg"],
+  "QGR": ["Quantum Field Theory and Renormalization", "theory", "counting", "basis", "running", "flow", "identity", "debate", "effective", "poles", "refsqgr"],
+  "QGL": ["Lattice Field Theory and Scientific Computing", "methods", "lattice", "paper", "tilt", "sampling", "refsqgl"],
+  "QGB": ["Gravitation and Compact Objects", "gravity", "holes", "horizon", "branches", "scales", "wave", "observer", "refsqgb"],
+  "QGC": ["Cosmology and the Quantum Universe", "universe", "scalaron", "inflation", "reheating", "cosmos", "matching", "refsqgc"],
   "QGM": ["Quadratic Gravity Management", "management", "roster", "decisions", "hosts"]
 }
