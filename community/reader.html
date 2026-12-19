@@ -80,8 +80,23 @@ h1+.lesson-links+p{font-size:1.16em;line-height:1.55;color:#2d5355}
 .course-steps+.lesson-links{margin:14px 0}
 .course-steps~footer{border:0;padding-top:0}
 @media(max-width:600px){.course-steps{grid-template-columns:1fr}.course-steps a:last-child{grid-column:1}}
+.directory a[href="#homeQQG"]{margin-bottom:12px;font-weight:650}
+#homeQQG .site-intro{background:#12343c;color:#fffdf5;padding:clamp(20px,4vw,38px);border-radius:9px;border-top:4px solid #dd854d}
+#homeQQG .site-intro .eyebrow{color:#ffc396}
+#homeQQG .site-intro .eyebrow:before{background:#dd854d}
+#homeQQG .site-intro h1{font-size:clamp(36px,4.5vw,59px);max-width:16ch}
+#homeQQG .site-intro .lead{font-size:19px;line-height:1.52;color:#e6eee9}
+#homeQQG .site-intro .actions strong{background:#ffc299}
+#homeQQG .site-intro .actions strong a{color:#11343b}
+#homeQQG .site-intro a{color:#fff}
+#homeQQG .site-counts{font:500 14px/1.6 system-ui;color:#c9e4dc;border-top:1px solid #426268;padding-top:14px;margin:16px 0 0}
+#homeQQG th strong{display:block;margin-bottom:3px}
+#homeQQG th br{display:none}
+#homeQQG td a{display:inline-block;margin-top:5px}
+#homeQQG ol li::marker{font-weight:bold;color:#914217}
+#homeQQG .wayfinding{border:0;padding:0}
 </style>
-<header><a href="#homeQG"><i>R²</i>Quadratic Gravity</a><small><a href="#homeBIB">Bibliography</a> &nbsp; / &nbsp; <a href="#refsqg">Search papers</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
+<header><a href="#homeQQG"><i>R²</i>Quadratic Gravity</a><small><a href="#homeBIB">Bibliography</a> &nbsp; / &nbsp; <a href="#refsqg">Search papers</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
 <div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all pages"><p id="empty" hidden>No matching page</p><!--NAV--></nav><main><!--PAGES--></main></div>
 <script>
 const nav=document.querySelector('nav'), menu=document.querySelector('#menu'), search=document.querySelector('#search'), links=[...nav.querySelectorAll('a')], articles=[...document.querySelectorAll('article')];

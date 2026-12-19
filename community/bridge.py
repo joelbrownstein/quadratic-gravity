@@ -192,8 +192,91 @@ def render(slug, members=None, local=False, *, legacy=False, steps=True):
 HOMES = json.loads((ROOT / 'overviews.json').read_text(encoding='utf-8'))
 
 
+SITE_CONTENT = json.loads((ROOT / 'site.json').read_text(encoding='utf-8'))
+
+
+def site_home(local=False, targets=None):
+    """QQG is the site entrance. It has no course or roster of its own."""
+    spec = SITE_CONTENT
+
+    def link(slug, label):
+        if targets is not None:
+            targets.add(slug)
+        return page_link(slug, label, local)
+
+    def paragraph(body, style=''):
+        attr = f' class="{style}"' if style and local else ''
+        return f'<p{attr}>{body}</p>'
+
+    courses = spec['courses']
+    if set(courses) != {k for k in SPACES if course_order(k)}:
+        raise ValueError('Match the QQG course directory to the academic spaces.')
+    lessons = sum(len(course_order(k)) for k in courses)
+    papers = {k:sum('references.bib#L' in line for line in source('refs'+k.lower())) for k in courses}
+    heading = 'h1' if local else 'h2'
+    out = ['<div class="site-intro">' if local else '',
+           paragraph('<strong>QQG &#160; / &#160; Research and teaching</strong>', 'eyebrow'),
+           f'<{heading}>{escape(spec["title"])}</{heading}>',
+           paragraph(escape(spec['intro']), 'lead'),
+           paragraph('<strong>'+link('commons','Start with the Commons')+'</strong> &#160; · &#160; '+
+                     link('homeBIB','Browse the bibliography')+' &#160; · &#160; '+
+                     link('questions','Ask a scientist'), 'actions'),
+           paragraph(f'{len(courses)} courses · {lessons} lessons · {len(lesson_slugs())} reproducible calculations · '
+                     f'{sum(papers.values())} readings','site-counts'),
+           '</div>' if local else '',
+           '<h2>Choose a course</h2>',
+           paragraph('Open a space for its numbered contents, or try a single problem. '
+                     'Use Previous and Next to follow the course in order. The final lesson links back to the beginning.'),
+           '<table><tbody>']
+    for key,(name, question, example, action) in courses.items():
+        order = course_order(key)
+        if example not in order:
+            raise ValueError('Check the example lesson for '+key)
+        left = ('<strong>'+link('home'+key, key+' · '+name)+'</strong><br />'
+                +str(len(order))+' lessons · '+link('refs'+key.lower(),f'{papers[key]} readings'))
+        right = (escape(question)+'<br />'+link(order[0],'Lesson 1')+' &#160; · &#160; '+link(example,action))
+        out.append('<tr><th scope="row"><p>'+left+'</p></th><td><p>'+right+'</p></td></tr>')
+    out.extend(['</tbody></table>','<h2>Seminar · How would you measure a running coupling?</h2>',
+                paragraph('Bring a sheet of paper and a sign prediction. Work through these three questions with a partner, '
+                          'or follow the '+link('course','six-meeting graduate seminar')+'.'),'<ol>'])
+    for slug,label,task in spec['seminar']:
+        out.append('<li><p><strong>'+link(slug,label)+'</strong> · '+escape(task)+'</p></li>')
+    repo = spec['repository']
+    if not repo.startswith('https://github.com/'):
+        raise ValueError('Expected a GitHub project URL')
+    out.extend(['</ol>','<h2>Reproduce a calculation</h2>',
+                paragraph('Open the '+link('lattice','lattice lab')+' and find <strong>Reproduce this calculation</strong>. '
+                          'Use the linked source revision, check the requirements and run the command from the repository root. '
+                          'Compare your result with the expected output before changing any parameters.'),
+                '<blockquote>'+paragraph('<strong>First check</strong> · On the 4⁴ grid, look for a passing status and 32 checked directions. '
+                                         'If the check fails, record the revision, Python version and first discrepancy.')+'</blockquote>',
+                '<h2>From a paper to a research question</h2>',
+                paragraph('Choose a field in '+link('homeBIB','BIB')+' and follow a paper’s DOI or arXiv link. '
+                          'Use <strong>First use</strong> to see where the manuscript cites it. '
+                          'Record, Abstract and Text show the extent of prior review. Text may cover only selected passages.'),
+                paragraph((link('refsqg','Search the reading index')+' by author, topic, DOI or arXiv identifier.' if local else
+                           'To find a citation, search Confluence for a BibTeX key such as <strong>Anderson:2026</strong> '
+                           'or open the '+link('refsqgr','renormalization guide')+' and search within the page.')),
+                paragraph(escape(spec['research'])),
+                paragraph(link('paper','Paper I study design')+' · '+link('identity','The four-point test')+' · '+
+                          f'<a href="{escape(repo)}/blob/main/main.tex">Manuscript source</a> · '+
+                          f'<a href="{escape(repo)}">GitHub repository</a>', 'wayfinding'),
+                '<h2>Take part</h2>',
+                paragraph('Joel Brownstein welcomes questions at any stage. Comment on a lesson or use the '+
+                          link('questions','question notebook')+' to share an equation, what you tried and where you got stuck. '
+                          'If you are organizing a discussion, ask a colleague to check one assumption independently.'),
+                paragraph('For membership or access, contact a space steward. '+
+                          link('homeQGM','QGM · Community management')+' is for authorized stewards. '
+                          'Keep personal details and membership changes out of public comments.'),
+                paragraph(link('homeQG','QG Commons')+' · '+link('homeBIB','Bibliography')+' · '+
+                          link('course','Seminar syllabus'), 'wayfinding')])
+    return ''.join(out)
+
+
 def overview(key, local=False, targets=None):
     """Render one homepage using native Confluence links or local reader anchors."""
+    if key == 'QQG':
+        return site_home(local,targets)
     spec = HOMES[key]
     def link(slug, label):
         if targets is not None:
@@ -395,7 +478,8 @@ def update_homes(selected=None,plan_only=False,backup_root=None):
 
 def preview(path, members):
     nav, pages = [], []
-    nav.append('<div class="directory"><b>Space overviews</b>')
+    nav.append('<div class="directory"><a href="#homeQQG"><b>QQG</b> Site home</a><b>Space overviews</b>')
+    pages.append(f'<article class="landing" id="homeQQG">{site_home(True)}</article>')
     for key,spec in HOMES.items():
         label = dict(QG='Commons',QGR='Renormalization',QGL='Scientific computing',QGB='Compact objects',
                      QGC='Cosmology',QGM='Stewardship',BIB='Bibliography')[key]
@@ -734,12 +818,19 @@ def launch(members=None, selected=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', nargs='?', default='lessons', choices=['navigation','navigation-plan','overviews','overviews-plan','bibliography','bibliography-plan','lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
+    parser.add_argument('mode', nargs='?', default='lessons', choices=['site','site-plan','navigation','navigation-plan','overviews','overviews-plan','bibliography','bibliography-plan','lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
     parser.add_argument('--members',help='Private roster JSON outside the checkout')
-    parser.add_argument('--space',action='append',choices=list(HOMES),help='Repeat to narrow a remote sync')
+    parser.add_argument('--space',action='append',choices=[*HOMES,'QQG'],help='Repeat to narrow a remote sync')
     parser.add_argument('--out',default='preview.html')
     args = parser.parse_args()
+    if args.mode in ('site','site-plan'):
+        if args.members or args.space:
+            parser.error('Site commands target only the QQG Overview and use no member data.')
+        update_homes(['QQG'],plan_only=args.mode=='site-plan')
+        return
     homes = args.mode in ('overviews','overviews-plan')
+    if 'QQG' in (args.space or []) and (not homes or args.space!=['QQG']):
+        parser.error('Use site or site-plan for the QQG Overview on its own.')
     if 'BIB' in (args.space or []) and not homes:
         parser.error('BIB belongs to the overviews and overviews-plan commands only.')
     if homes and args.members:

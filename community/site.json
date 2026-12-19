@@ -1,0 +1,18 @@
+{
+  "title": "Quadratic Quantum Gravity",
+  "intro": "What can we learn about gravity by adding the square of the curvature to its action? Start with a calculation you can check, follow the argument into the literature, or bring a question to the seminar.",
+  "courses": {
+    "QG": ["The Commons", "How can a finite potential still produce divergent tides?", "seminar", "Try the point-source problem"],
+    "QGR": ["Renormalization", "When two papers disagree about running, are they varying the same scale?", "debate", "Compare the definitions"],
+    "QGL": ["Lattice field theory and computing", "Can a simulation detect a departure from a relation built into the action?", "lattice", "Check the lattice regulator"],
+    "QGB": ["Black holes and compact objects", "Which features of a black-hole solution could reach a detector?", "wave", "Follow a waveform"],
+    "QGC": ["Cosmology and inflation", "How does a curvature-squared term lead to the Starobinsky plateau?", "scalaron", "Derive the scalar potential"]
+  },
+  "seminar": [
+    ["running", "Name the scale", "Write down what you vary and what you hold fixed in a definition of the running coupling."],
+    ["flow", "Double the box", "Predict the direction of the change when the linear size doubles. State which coupling convention you used."],
+    ["sampling", "Try to falsify the result", "Decide how you would distinguish a physical change from a chain that has failed to explore the target distribution."]
+  ],
+  "research": "Paper I asks how to test the perfect-square theory in a conformally flat sector of quadratic gravity. The study proposes interacting measurements. The worked checks here test specific calculations and the regulator. A claim about the full metric theory needs additional evidence.",
+  "repository": "https://github.com/joelbrownstein/quadratic-gravity"
+}

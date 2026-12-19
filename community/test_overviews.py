@@ -51,6 +51,76 @@ class OverviewTest(unittest.TestCase):
         with patch('builtins.input',return_value='PUBLISH'):
             b.update_homes(keys,backup_root=self.tmp)
 
+    def add_site(self):
+        self.spaces['QQG'] = dict(id='8',key='QQG',status='current',homepageId='108')
+        self.docs['108'] = dict(id='108',spaceId='8',status='current',title='Existing site home',
+                                version={'number':17},body={'storage':{'value':'<p>Previous home</p>'}})
+
+    def test_site_contents_and_links(self):
+        targets = set()
+        native = b.overview('QQG',targets=targets)
+        ET.fromstring('<root xmlns:ac="urn:ac" xmlns:ri="urn:ri">'+native+'</root>')
+        self.assertEqual({s[4:] for s in targets if s.startswith('home')},set(b.HOMES))
+        self.assertIn('5 courses · 31 lessons · 28 reproducible calculations · 76 readings',native)
+        self.assertNotIn('href="#',native)
+        self.assertNotIn('roster',native.lower())
+        self.assertNotIn('QG_TOKEN',native)
+        local = ET.fromstring('<root>'+b.site_home(True)+'</root>')
+        self.assertEqual(len(local.findall('./table/tbody/tr')),5)
+        for k in ('QG','QGR','QGL','QGB','QGC'):
+            for slug in (b.course_order(k)[0],'refs'+k.lower()):
+                self.assertIn(slug,targets)
+                self.assertIn(b.title(slug),native)
+                self.assertIsNotNone(local.find(f'.//a[@href="#{slug}"]'))
+
+    def test_site_replaces_only_qqg_after_review(self):
+        self.add_site()
+        before = copy.deepcopy(self.docs)
+        b.update_homes(['QQG'],plan_only=True,backup_root=self.tmp)
+        with patch('builtins.input',return_value=''):
+            b.update_homes(['QQG'],backup_root=self.tmp)
+        self.assertFalse(self.writes)
+        self.assertFalse(list(self.tmp.iterdir()))
+        self.publish(['QQG'])
+        self.assertEqual(self.writes,[('PUT','pages/108')])
+        self.assertEqual(self.docs['108']['version']['number'],18)
+        self.assertEqual(self.docs['108']['title'],before['108']['title'])
+        self.assertIn('qg-home/QQG/',self.docs['108']['body']['storage']['value'])
+        self.assertTrue(all(self.docs[k]==v for k,v in before.items() if k!='108'))
+        path, = self.tmp.rglob('QQG.json')
+        self.assertEqual(json.loads(path.read_text())['body'],before['108']['body'])
+        self.writes.clear()
+        self.publish(['QQG'])
+        self.assertFalse(self.writes)
+        self.docs['108']['version']['number']+=1
+        with self.assertRaises(RuntimeError):
+            self.publish(['QQG'])
+        self.assertFalse(self.writes)
+
+    def test_missing_site_destination_prevents_writes(self):
+        self.add_site()
+        del self.docs[next(pid for pid,doc in self.docs.items() if doc['title']==b.title('refsqgb'))]
+        with self.assertRaises(RuntimeError):
+            self.publish(['QQG'])
+        self.assertFalse(self.writes)
+
+    def test_site_cli_isolation(self):
+        for mode in ('site-plan','site'):
+            with patch('sys.argv',['bridge.py',mode]), patch('bridge.update_homes') as publish:
+                b.main()
+                publish.assert_called_once_with(['QQG'],plan_only=mode=='site-plan')
+        for opts in (['site','--space','QG'], ['site','--members','x'],
+                     ['overviews','--space','QG','--space','QQG'],['apply','--space','QQG']):
+            with patch('sys.argv',['bridge.py',*opts]),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+                b.main()
+        self.assertFalse(self.writes)
+
+    def test_default_overviews_exclude_site(self):
+        self.add_site()
+        self.publish()
+        self.assertEqual(len(self.writes),7)
+        self.assertNotIn(('PUT','pages/108'),self.writes)
+
     def test_layout(self):
         for key in b.HOMES:
             body = b.overview(key)
