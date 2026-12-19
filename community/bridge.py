@@ -113,12 +113,16 @@ def course_order(key):
     return [slug for slug in SPACES[key][1:] if teaching_page(slug)]
 
 
+def lesson_label(slug):
+    return title(slug).split(' | ')[-1]
+
+
 def course_footer(slug, local):
     key = INDEX[slug]
     order = course_order(key)
     pos = order.index(slug)
     def step(dest, direction):
-        name = title(dest).split(' | ')[-1]
+        name = lesson_label(dest)
         return page_link(dest, direction+' · '+name, local)
     actions = []
     if pos:
@@ -217,17 +221,28 @@ def overview(key, local=False, targets=None):
         total = sum(count(r[0]) for r in spec['rows'])
         page.append(para(f'<strong>{total} readings</strong> · {len(spec["rows"])} guides · '+link('homeQG','Visit the Commons'),'actions'))
     else:
-        page.append(para('<strong>'+link(*spec['primary'])+'</strong> &#160; · &#160; '+
-                         link(*spec['secondary']), 'actions'))
-        if 'refs'+key.lower() in INDEX:
-            slug = 'refs'+key.lower()
-            page.append(para(link(slug, f'{key} reading guide · {count(slug)} papers')+' &amp; '+link('homeBIB','all fields'), 'reading'))
-    page.append('<h2>'+escape(spec['section'])+'</h2>')
+        course = course_order(key)
+        entries = course or SPACES[key][1:]
+        if course:
+            guide = 'refs'+key.lower()
+            page.append(para('<strong>'+link(course[0],'Start lesson 1')+'</strong> &#160; · &#160; '+
+                             link(guide, f'{key} bibliography · {count(guide)} papers'), 'actions'))
+        section = f'{len(course)} lessons' if course else 'Stewardship'
+        page.append('<h2>Table of contents · '+section+'</h2>')
+        page.append('<ol class="contents">' if local else '<ol>')
+        for slug in entries:
+            page.append('<li><p>'+link(slug,lesson_label(slug))+'</p></li>')
+        page.append('</ol>')
+    heading = 'Table of contents · '+spec['section'] if bib else spec['section']
+    page.append('<h2>'+escape(heading)+'</h2>')
+    if not bib:
+        page.append(para(link(*spec['primary'])+' &#160; · &#160; '+
+                         link(*spec['secondary']), 'reading'))
     page.append('<table><tbody>')
-    for dest, label, detail in spec['rows']:
+    for number,(dest, label, detail) in enumerate(spec['rows'],1):
         if bib:
             k = INDEX[dest]
-            first = f'<strong>{link(dest, k+" · "+label)}</strong><br />{count(dest)} papers'
+            first = f'<strong>{number}. {link(dest, k+" · "+label)}</strong><br />{count(dest)} papers'
             second = escape(detail)+'<br />'+link('home'+k, k+' overview')
         else:
             first = '<strong>'+link(dest,label)+'</strong>'

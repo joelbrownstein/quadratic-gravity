@@ -40,6 +40,10 @@ The update uses the complete rendered lesson body. It checks the previous publis
 
 ## Publish the seven space overviews
 
+Each academic Overview opens with a numbered table of contents. The first entry is the space guide. The order and the link labels come from the same functions used by Previous and Next. BIB numbers the five reference collections and QGM lists its four stewardship pages. A new lesson must be published before its Overview can link to it.
+
+When upgrading a complete v6 site, run the overview commands below. Expect seven homepage updates and no lesson changes. If you later change the learning sequence in spaces.json, rebuild and publish the course pages and the Overviews together so the lesson numbers agree.
+
 Use Python 3.11 or newer. The [landing page content](overviews.json) feeds both the offline reader and the actual Confluence homepages. From this directory, run
 
 ```bash
@@ -74,11 +78,11 @@ A missing destination, a course page serving as the homepage, or a later manual 
 
 ## Update the annotated bibliography
 
-Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v6.py bibliography`. The default command still targets calculations.
+Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v7.py bibliography`. The default command still targets calculations.
 
 ## Update the calculation lessons
 
-Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v6.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
+Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v7.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
 
 For a full first deployment, including provisioning and directory setup, select `launch` explicitly. For future maintenance, rebuild from these Markdown pages so a previous publisher cannot revert the new sections. The sample commands are teaching content only. Publishing never executes them.
 

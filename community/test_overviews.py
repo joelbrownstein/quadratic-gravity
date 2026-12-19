@@ -64,6 +64,46 @@ class OverviewTest(unittest.TestCase):
             self.assertIn(b.title(slug),b.overview(k))
         self.assertNotIn('roster',bib)
 
+    def test_numbered_contents(self):
+        ns = {'ri':'urn:ri'}
+        for k in b.SPACES:
+            with self.subTest(space=k):
+                order = [s for s in b.SPACES[k][1:] if not s.startswith('refs')]
+                targets = set()
+                native = b.overview(k,targets=targets)
+                self.assertTrue(set(order).issubset(targets))
+                xml = ET.fromstring('<root xmlns:ac="urn:ac" xmlns:ri="urn:ri">'+native+'</root>')
+                items = xml.findall('./ol/li')
+                self.assertEqual(len(items),len(order))
+                pages = [item.find('.//ri:page',ns) for item in items]
+                self.assertEqual([p.get('{urn:ri}content-title') for p in pages],[b.title(s) for s in order])
+                self.assertTrue(all(p.get('{urn:ri}space-key')==k for p in pages))
+                reader = ET.fromstring('<root>'+b.overview(k,True)+'</root>')
+                links = reader.findall('./ol/li/p/a')
+                self.assertEqual([a.get('href') for a in links],['#'+s for s in order])
+                if k=='QGM':
+                    self.assertNotIn('Start lesson',native)
+                    continue
+                self.assertEqual(reader.find('./p[@class="actions"]/strong/a').get('href'),'#'+order[0])
+                for n,slug in enumerate(order,1):
+                    self.assertIn(f'{k} · Lesson {n} of {len(order)}',b.course_footer(slug,False))
+                    self.assertEqual(links[n-1].text,b.title(slug).split(' | ')[-1])
+
+    def test_order_follows_course_changes(self):
+        sequence = list(b.SPACES['QGR'])
+        sequence[2],sequence[3] = sequence[3],sequence[2]
+        with patch.dict(b.SPACES,QGR=sequence):
+            doc = ET.fromstring('<root>'+b.overview('QGR',True)+'</root>')
+            self.assertEqual(doc.findall('./ol/li/p/a')[1].get('href'),'#basis')
+            self.assertIn('href="#basis"',b.course_footer('theory',True))
+
+    def test_reference_directory_numbering(self):
+        doc = ET.fromstring('<root>'+b.overview('BIB',True)+'</root>')
+        entries = doc.findall('./table/tbody/tr/th/p/strong')
+        self.assertEqual([entry.text for entry in entries],[f'{i}. ' for i in range(1,6)])
+        self.assertEqual([entry.find('a').get('href') for entry in entries],
+                         ['#refsqg','#refsqgr','#refsqgl','#refsqgb','#refsqgc'])
+
     def test_repeat_backup_and_scope(self):
         old = copy.deepcopy(self.docs)
         b.update_homes(plan_only=True,backup_root=self.tmp)
