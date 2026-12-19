@@ -19,7 +19,7 @@ Specify the boundary ensemble before evaluating the Euclidean action.
 
 Wald (1993) · Black Hole Entropy is Noether Charge
 What derivative of the Lagrangian changes when a curvature-squared term is added?
-[Wald:1993](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L288) · [arXiv](https://arxiv.org/abs/gr-qc/9307038) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L69) · [Record](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/BLACK_HOLE_READING_LIST.md#L25)
+[Wald:1993](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L288) · [DOI](https://doi.org/10.1103/PhysRevD.48.R3427) · [arXiv](https://arxiv.org/abs/gr-qc/9307038) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L69) · [Record](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/BLACK_HOLE_READING_LIST.md#L25)
 
 Gibbons, Hawking, Perry (1978) · Path integrals and the indefiniteness of the gravitational action
 Which metric variation lowers the Euclidean action, and how does the proposed contour treat it?
@@ -48,6 +48,14 @@ Which modes could be matched across two branches at fixed mass?
 Antoniou, Gualtieri, Pani (2026) · Nonperturbative suppression of beyond-general-relativity effects in quadratic gravity
 Over which parameter range could a deviation be smaller than a perturbative estimate?
 [AntoniouGualtieriPani:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L223) · [DOI](https://doi.org/10.1103/8r69-19zy) · [arXiv](https://arxiv.org/abs/2604.01631) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L148) · Record
+
+Lü, Perkins, Pope, Stelle (2015) · Spherically Symmetric Solutions in Higher-Derivative Gravity
+Compare the near-origin and horizon expansions with the earlier letter. Which integration constants survive asymptotic flatness?
+[Lu:2015Spherical](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L83) · [DOI](https://doi.org/10.1103/PhysRevD.92.124019) · [arXiv](https://arxiv.org/abs/1508.00010) · Background reading · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L27)
+
+Gannouji, Rodríguez Baez, Rozas-Rojas (2026) · Black-hole perturbations and stability in quadratic gravity
+Sort the Schwarzschild perturbations by parity and angular momentum. Can an odd-parity calculation decide the fate of the monopole?
+[Gannouji:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L95) · [arXiv](https://arxiv.org/abs/2612.13401) · Background reading · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L28)
 
 
 ## Interior proposals and boundary conditions
@@ -79,11 +87,11 @@ Companion lesson · [From an auxiliary field to a detector](wave.md)
 
 LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration (2026) · GWTC-5.0: Observations from the Second Part of the Fourth LIGO-Virgo-KAGRA Observing Run and Updates to the Gravitational-Wave Transient Catalog
 What are the selection rules and release status of this event sample?
-[LVK:GWTC5](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L246) · [Source](https://dcc.ligo.org/LIGO-P2600152/public) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L108) · Record
+[LVK:GWTC5](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L246) · [arXiv](https://arxiv.org/abs/2605.27225) · [Source](https://dcc.ligo.org/LIGO-P2600152/public) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L108) · Record
 
 LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration (2026) · GWTC-5.0: Tests of General Relativity
 Which parameterized test has a waveform interpretation compatible with the proposed model?
-[LVK:GWTC5Tests](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L253) · [Source](https://dcc.ligo.org/LIGO-P2500781/public) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L108) · Record
+[LVK:GWTC5Tests](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L253) · [arXiv](https://arxiv.org/abs/2607.19293) · [Source](https://dcc.ligo.org/LIGO-P2500781/public) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/black_holes.tex#L108) · Record
 
 Abac et al. (2025) · GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes
 Which inferred masses and spins feed the area comparison?

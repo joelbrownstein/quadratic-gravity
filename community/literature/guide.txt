@@ -9,12 +9,15 @@ FradkinTseytlin:1982 | R L20 | Write the coupling and its reciprocal side by sid
 Avramidi:1985ki | A L20 | What is held fixed when the ultraviolet limit is taken in the two-coupling plane?
 Avramidi:Thesis | T L72 | In §4.4, separate the flat-background tachyon condition from positivity of the Euclidean action.
 BarkerGlavan:2026 | T L51 | In the Hamiltonian count, which constraints would be lost by imposing a conformal ansatz at the outset?
+BerredoPeixotoShapiro:2005 | T V26 | Vary the Euler density at four dimensions, then keep the dimension symbolic. Where can setting d = 4 too early discard a term?
 
 # QGR | What does an experiment call running? | debate
 Buccio:2024 | T L21 | Identify the momentum being varied and the object from which the logarithm is extracted.
 KawaiOhta:2025 | T L21 | Reproduce the comparison with subtraction-scale running. Which parameters have to be converted?
 BuccioGauge:2025 | T L21 | Vary the gauge choice on paper. Which intermediate coefficients would need to cancel from an observable?
 SalvioStrumiaVitti:2026 | T L21 | Mark the loop momentum regions separately. Which logarithm could be mistaken for a UV effect?
+BuccioParenteZanusso:2025 | T V23 | Which field is integrated out, and which field is external? Identify the logarithm that would be missed by tracking the subtraction scale alone.
+BuccioDonoghuePercacci:2024 | T V24 | Use the field reflection symmetry in Eq. (3) to count possible vertices. What diagrams would a cubic interaction add to a running-coupling calculation?
 
 # QGR | The perfect square and its nearest neighbours | identity
 Holdom:2023 | R L22 | List the independent couplings of the scalar model before imposing a square.
@@ -22,6 +25,7 @@ Holdom:2024 | R L22 | What are the external states and boundary conditions in th
 Anderson:2026 | T L22 | Read §§5–6. Translate the field normalization and the perfect-square restriction before comparing any vertices.
 Holdom:2026UVIR | T L52 | Which scale dependence would survive a change of box size at fixed physical momentum?
 Tseytlin:2023 | A L58 | Compare cubic interactions and external states before applying a conclusion about the quartic model to the square.
+Romatschke:2024 | T V25 | Sketch the integration contour at negative coupling. Which step of a perturbative beta-function map specifies that contour, if any?
 
 # QGR | States and reconstruction | poles
 Arici:2018 | R L23 | Which test functions and propagator enter the reflection-positivity test?
@@ -32,7 +36,10 @@ Bateman:2026 | R L23 | What interaction would test whether the proposed parity s
 Buoninfante:2026Partner | T L59 | Which threshold matters for mixing? State the additional probability test that would still be needed.
 
 # QGL | Sampling the lattice | sampling
-Albergo:2019 | T A12 | Write the acceptance ratio for an independent proposal. How would you detect missing support?
+Duane:1987 | A V20 | Which step corrects finite integration error? Design a reversibility check that could fail even at high acceptance.
+LuscherWeiszWolff:1991 | A V21 | At fixed input coupling, what must be retuned on a finer lattice before doubling the box? Compare the O(3) coupling with our three-point definition.
+Wolff:2004 | T V22 | For a derived coupling, plot the estimated variance against the autocorrelation window. Does the plateau agree with a block-size scan? Use the corrected equations.
+Albergo:2019 | T A12 | Check the corrected normalizations in arXiv v3, Eqs. (20) and (23), before deriving the independence acceptance ratio. How would you detect missing support?
 DelDebbio:2021 | A A13 | Include training in the cost. How many independent configurations would repay it?
 Ye:2025 | T A21 | Which files would a second group need to reproduce one point on our scaling plot?
 
@@ -63,6 +70,8 @@ Lu:2015 | R B21 | Which horizon data must be adjusted to obtain the intended asy
 HeldZhang:2023 | T L56 | Locate the perturbation boundary conditions. Which sign of the frequency signals growth in that convention?
 AntoniouGualtieriPani:2025 | R | Which modes could be matched across two branches at fixed mass?
 AntoniouGualtieriPani:2026 | R | Over which parameter range could a deviation be smaller than a perturbative estimate?
+Lu:2015Spherical | A V27 | Compare the near-origin and horizon expansions with the earlier letter. Which integration constants survive asymptotic flatness?
+Gannouji:2026 | A V28 | Sort the Schwarzschild perturbations by parity and angular momentum. Can an odd-parity calculation decide the fate of the monopole?
 
 # QGB | Interior proposals and boundary conditions | holes
 HoldomRen:2017 | R B23 | Which near-centre condition changes the exterior matching problem?
@@ -81,6 +90,7 @@ LVK:GW250114Spectroscopy | R | How much data overlap is there with the area test
 Starobinsky:1980 | R L19 | Write down the assumptions on homogeneity and matter before comparing with the modern scalar potential.
 DeFeliceTsujikawa:2010 | T L19 | Under what conditions is the change of variable from R to the derivative of f invertible?
 HuSawicki:2007 | R L26 | How do the large-curvature assumptions differ from the inflationary example?
+Whitt:1984 | A V29 | Introduce an auxiliary field in R + αR². Where does the transformation to a canonical scalar require a positive conformal factor?
 
 # QGC | The initial state and its contour | universe
 HartleHawking:1983 | R H7 | What boundary data label the wave function, and what is summed over?

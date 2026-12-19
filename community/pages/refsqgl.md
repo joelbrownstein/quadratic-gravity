@@ -5,8 +5,20 @@ Choose a statistic before choosing an algorithm. On a fixed budget, would a smal
 ## Sampling the lattice
 Companion lesson · [When the fast chain is wrong](sampling.md)
 
+Duane, Kennedy, Pendleton, Roweth (1987) · Hybrid Monte Carlo
+Which step corrects finite integration error? Design a reversibility check that could fail even at high acceptance.
+[Duane:1987](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L1) · [DOI](https://doi.org/10.1016/0370-2693%2887%2991197-X) · Background reading · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L20)
+
+Lüscher, Weisz, Wolff (1991) · A numerical method to compute the running coupling in asymptotically free theories
+At fixed input coupling, what must be retuned on a finer lattice before doubling the box? Compare the O(3) coupling with our three-point definition.
+[LuscherWeiszWolff:1991](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L11) · [DOI](https://doi.org/10.1016/0550-3213%2891%2990298-C) · Background reading · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L21)
+
+Wolff (2004) · Monte Carlo errors with less errors
+For a derived coupling, plot the estimated variance against the autocorrelation window. Does the plateau agree with a block-size scan? Use the corrected equations.
+[Wolff:2004](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L21) · [DOI](https://doi.org/10.1016/S0010-4655%2803%2900467-3) · [arXiv](https://arxiv.org/abs/hep-lat/0306017) · [Erratum](https://doi.org/10.1016/j.cpc.2006.12.001) · Background reading · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L22)
+
 Albergo, Kanwar, Shanahan (2019) · Flow-based generative models for Markov chain Monte Carlo in lattice field theory
-Write the acceptance ratio for an independent proposal. How would you detect missing support?
+Check the corrected normalizations in arXiv v3, Eqs. (20) and (23), before deriving the independence acceptance ratio. How would you detect missing support?
 [Albergo:2019](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L494) · [DOI](https://doi.org/10.1103/PhysRevD.100.034515) · [arXiv](https://arxiv.org/abs/1904.12072) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L14) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/AI_RESEARCH_MAP.md#L12)
 
 Del Debbio, Marsh Rossney, Wilson (2021) · Efficient Modelling of Trivializing Maps for Lattice φ⁴ Theory Using Normalizing Flows: A First Look at Scalability
@@ -31,7 +43,7 @@ Construct a prior-predictive rank test. Which failure could averaging across par
 
 Linhart, Gramfort, Rodrigues (2023) · L-C2ST: Local Diagnostics for Posterior Approximations in Simulation-Based Inference
 Where in observation space would a local test be most informative after global calibration passes?
-[Linhart:2023](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L517) · [arXiv](https://arxiv.org/abs/2306.03580) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L31) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/AI_RESEARCH_MAP.md#L16)
+[Linhart:2023](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L517) · [DOI](https://doi.org/10.52202/075280-2460) · [arXiv](https://arxiv.org/abs/2306.03580) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L31) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/AI_RESEARCH_MAP.md#L16)
 
 Piras et al. (2024) · The future of cosmological likelihood-based inference: accelerated high-dimensional parameter estimation and model comparison
 How would you separately validate a posterior contour and the evidence for a model?
@@ -49,9 +61,9 @@ Piras, Spurio Mancini (2023) · CosmoPower-JAX: high-dimensional Bayesian infere
 Which gradients would you compare with a finite-difference solver before sampling?
 [PirasMancini:2023](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L397) · [DOI](https://doi.org/10.21105/astro.2305.06347) · [arXiv](https://arxiv.org/abs/2305.06347) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L27) · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L28)
 
-Jense et al. (2024) · A complete framework for cosmological emulation and inference with CosmoPower
+Jense et al. (2025) · A complete framework for cosmological emulation and inference with CosmoPower
 List the solver settings and parameter boundaries that must travel with a trained model.
-[Jense:2024](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L506) · [arXiv](https://arxiv.org/abs/2405.07903) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L27) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/AI_RESEARCH_MAP.md#L14)
+[Jense:2024](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L506) · [DOI](https://doi.org/10.1093/rasti/rzaf002) · [arXiv](https://arxiv.org/abs/2405.07903) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/ai_exploration.tex#L27) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/AI_RESEARCH_MAP.md#L14)
 
 Sáez-Casares, Rasera, Li (2023) · The e-MANTIS emulator: fast predictions of the non-linear matter power spectrum in f(R)CDM cosmology
 Which reference spectrum enters the predicted boost? What happens outside the training family?

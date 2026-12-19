@@ -21,9 +21,13 @@ Avramidi (1986) · Covariant methods for the calculation of the effective action
 In §4.4, separate the flat-background tachyon condition from positivity of the Euclidean action.
 [Avramidi:Thesis](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L443) · [arXiv](https://arxiv.org/abs/hep-th/9510140) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L23) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L72)
 
-Barker, Glavan (2025) · Spectrum of pure R² gravity: full Hamiltonian analysis
+Barker, Glavan (2026) · Spectrum of pure R² gravity: full Hamiltonian analysis
 In the Hamiltonian count, which constraints would be lost by imposing a conformal ansatz at the outset?
-[BarkerGlavan:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L412) · [arXiv](https://arxiv.org/abs/2510.08201) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/model.tex#L41) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L51)
+[BarkerGlavan:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L412) · [DOI](https://doi.org/10.1088/1475-7516/2026/05/052) · [arXiv](https://arxiv.org/abs/2510.08201) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/model.tex#L41) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L51)
+
+de Berredo-Peixoto, Shapiro (2005) · Higher Derivative Quantum Gravity with Gauss-Bonnet Term
+Vary the Euler density at four dimensions, then keep the dimension symbolic. Where can setting d = 4 too early discard a term?
+[BerredoPeixotoShapiro:2005](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L71) · [DOI](https://doi.org/10.1103/PhysRevD.71.064005) · [arXiv](https://arxiv.org/abs/hep-th/0412249) · Background reading · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L26)
 
 
 ## What does an experiment call running?
@@ -35,7 +39,7 @@ Identify the momentum being varied and the object from which the logarithm is ex
 
 Kawai, Ohta (2025) · Standard Running, “Physical Running”, Cosmological Constant and Newton Coupling
 Reproduce the comparison with subtraction-scale running. Which parameters have to be converted?
-[KawaiOhta:2025](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L370) · [arXiv](https://arxiv.org/abs/2505.16578) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L27) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L21)
+[KawaiOhta:2025](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L370) · [DOI](https://doi.org/10.1016/j.physletb.2025.139781) · [arXiv](https://arxiv.org/abs/2505.16578) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L27) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L21)
 
 Buccio, de Brito, Parente (2025) · Gauge dependence of momentum running in higher-derivative gravity
 Vary the gauge choice on paper. Which intermediate coefficients would need to cancel from an observable?
@@ -44,6 +48,14 @@ Vary the gauge choice on paper. Which intermediate coefficients would need to ca
 Salvio, Strumia, Vitti (2026) · Infra-red enhanced loops in quadratic gravity
 Mark the loop momentum regions separately. Which logarithm could be mistaken for a UV effect?
 [SalvioStrumiaVitti:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L381) · [DOI](https://doi.org/10.1007/JHEP02%282026%29250) · [arXiv](https://arxiv.org/abs/2507.08803) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L27) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L21)
+
+Buccio, Parente, Zanusso (2025) · Physical Running in Conformal Gravity and Higher Derivative Scalars
+Which field is integrated out, and which field is external? Identify the logarithm that would be missed by tracking the subtraction scale alone.
+[BuccioParenteZanusso:2025](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L35) · [DOI](https://doi.org/10.1103/PhysRevD.111.065022) · [arXiv](https://arxiv.org/abs/2410.21475) · Background reading · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L23)
+
+Buccio, Donoghue, Percacci (2024) · Amplitudes and Renormalization Group Techniques: A Case Study
+Use the field reflection symmetry in Eq. (3) to count possible vertices. What diagrams would a cubic interaction add to a running-coupling calculation?
+[BuccioDonoghuePercacci:2024](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L47) · [DOI](https://doi.org/10.1103/PhysRevD.109.045008) · [arXiv](https://arxiv.org/abs/2307.00055) · Background reading · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L24)
 
 
 ## The perfect square and its nearest neighbours
@@ -68,6 +80,10 @@ Which scale dependence would survive a change of box size at fixed physical mome
 Tseytlin (2023) · Comments on 4-derivative scalar theory in 4 dimensions
 Compare cubic interactions and external states before applying a conclusion about the quartic model to the square.
 [Tseytlin:2023](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L428) · [arXiv](https://arxiv.org/abs/2212.10599) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L37) · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L58)
+
+Romatschke (2024) · Negative Coupling φ⁴ on the Lattice
+Sketch the integration contour at negative coupling. Which step of a perturbative beta-function map specifies that contour, if any?
+[Romatschke:2024](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L59) · [DOI](https://doi.org/10.22323/1.453.0367) · [arXiv](https://arxiv.org/abs/2310.03815) · Background reading · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L25)
 
 
 ## States and reconstruction

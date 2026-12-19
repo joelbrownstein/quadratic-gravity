@@ -17,6 +17,10 @@ Hu, Sawicki (2007) · Models of f(R) Cosmic Acceleration that Evade Solar-System
 How do the large-curvature assumptions differ from the inflationary example?
 [HuSawicki:2007](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L107) · [DOI](https://doi.org/10.1103/PhysRevD.76.064004) · [arXiv](https://arxiv.org/abs/0705.1158) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L78) · [Record](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L26)
 
+Whitt (1984) · Fourth-order gravity as general relativity plus matter
+Introduce an auxiliary field in R + αR². Where does the transformation to a canonical scalar require a positive conformal factor?
+[Whitt:1984](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/references.bib#L103) · [DOI](https://doi.org/10.1016/0370-2693%2884%2990332-0) · Background reading · [Abstract](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md#L29)
+
 
 ## The initial state and its contour
 Companion lesson · [Cosmology and the quantum universe](universe.md)
@@ -63,7 +67,7 @@ Companion lesson · [Two predictions from a plateau](inflation.md)
 
 Liu, Quintin, Afshordi (2026) · Ultraviolet completion of the Big Bang in quadratic gravity
 Separate the proposed onset of inflation from a computed probability for the initial state.
-[Liu:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L56) · [DOI](https://doi.org/10.1103/6gtx-j455) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L26) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/HARTLE_COSMOLOGY_READING_LIST.md#L14)
+[Liu:2026](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L56) · [DOI](https://doi.org/10.1103/6gtx-j455) · [arXiv](https://arxiv.org/abs/2510.18733) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L26) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/HARTLE_COSMOLOGY_READING_LIST.md#L14)
 
 Shinn (2026) · Comment on “Ultraviolet Completion of the Big Bang in Quadratic Gravity”
 Identify the precise assumption challenged in the comment and locate it in the original paper.
@@ -87,7 +91,7 @@ Which distance ratios depend on the assumed sound horizon?
 
 Abdul Karim et al. (2025) · DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints
 Separate the geometric measurements from the external data used in the cosmological fit.
-[DESI:2025DR2](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L120) · [DOI](https://doi.org/10.1103/tr6y-kpc6) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L69) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L26)
+[DESI:2025DR2](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L120) · [DOI](https://doi.org/10.1103/tr6y-kpc6) · [arXiv](https://arxiv.org/abs/2503.14738) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L69) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L26)
 
 Adame et al. (2026) · DESI DR2 Results IV: Alcock–Paczyński Measurements from the Lyman Alpha Forest and Cosmological Constraints
 Identify overlapping samples with DR2 BAO before multiplying likelihoods.
@@ -103,4 +107,4 @@ How are perturbations evolved through the phantom divide?
 
 Holdom (2026) · Negative mass singularities mimicking dark energy
 What averaging assumptions would be required to compare this inhomogeneous model with a homogeneous fit?
-[Holdom:2026NegativeMass](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L437) · [arXiv](https://arxiv.org/abs/2510.09506) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L81) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L64)
+[Holdom:2026NegativeMass](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L437) · [DOI](https://doi.org/10.1016/j.physletb.2026.140467) · [arXiv](https://arxiv.org/abs/2510.09506) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/cosmology.tex#L81) · [Text](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md#L64)

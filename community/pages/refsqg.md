@@ -1,11 +1,11 @@
 # QG | Bibliography and reading paths
-76 readings · 75 cited in the manuscript · 1 for background. Choose a question, take it to the companion lesson and use First use to locate the argument in the manuscript.
+86 readings · 75 cited in the manuscript · 11 for background. Choose a question, take it to the companion lesson and use First use to locate the argument in the manuscript.
 
 ## Choose your reading group
-- [Renormalization bibliography](refsqgr.md) · 20 papers. Bring two papers to the board. Express both actions in one field normalization, mark the scale varied in each and identify one quantity a second group could measure.
-- [Computation and inference bibliography](refsqgl.md) · 13 papers. Choose a statistic before choosing an algorithm. On a fixed budget, would a smaller error bar survive an independent rerun including training time?
-- [Compact objects bibliography](refsqgb.md) · 19 papers. Trace a prediction from the interior conditions through exterior stability to a quantity in a waveform. Mark the first step where an extra model assumption enters.
-- [Cosmology bibliography](refsqgc.md) · 21 papers. Sketch three distinct questions on a time axis. Which state is prepared, which background evolves, and which perturbations reach the observer?
+- [Renormalization bibliography](refsqgr.md) · 24 papers. Bring two papers to the board. Express both actions in one field normalization, mark the scale varied in each and identify one quantity a second group could measure.
+- [Computation and inference bibliography](refsqgl.md) · 16 papers. Choose a statistic before choosing an algorithm. On a fixed budget, would a smaller error bar survive an independent rerun including training time?
+- [Compact objects bibliography](refsqgb.md) · 21 papers. Trace a prediction from the interior conditions through exterior stability to a quantity in a waveform. Mark the first step where an extra model assumption enters.
+- [Cosmology bibliography](refsqgc.md) · 22 papers. Sketch three distinct questions on a time axis. Which state is prepared, which background evolves, and which perturbations reach the observer?
 
 ## First meeting · Can a fourth vertex surprise us?
 Start with [Predict the fourth leg](identity.md). Ask one reader to fit the two- and three-point functions. Ask another to predict a reserved four-point projection. Before sharing the data, agree on the subtraction of exchange terms and identify what a change of scheme could move.
@@ -13,6 +13,7 @@ Read Anderson et al. §§5–6 alongside Holdom on scale dependence in the [reno
 
 ## How to read the evidence
 Record means a bibliographic starting point. Abstract and Text indicate checks reported in the linked project notes. Text can mean selected passages. Each question is a suggested exercise. A citation alone establishes no agreement.
+[BIB-01 review](https://github.com/joelbrownstein/quadratic-gravity/blob/main/community/literature/BIB-01-Review.md) · Ten new readings and the remaining search gaps.
 [Prior Valency Bond search log](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/BOND_SEARCH_LOG.md) · [Project literature map](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/LITERATURE_MAP.md)
 
 ## Three routes into quadratic gravity
@@ -28,4 +29,4 @@ Make a two-column dictionary between the review’s curvature coefficients and t
 
 Holdom, Ren (2016) · Quadratic gravity: from weak to strong
 At which scale does the weak-coupling description in the proposed scenario cease to be a safe guide?
-[HoldomRen:2016](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L34) · [arXiv](https://arxiv.org/abs/1605.05006) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L25) · Record
+[HoldomRen:2016](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/references.bib#L34) · [DOI](https://doi.org/10.1142/S0218271816430045) · [arXiv](https://arxiv.org/abs/1605.05006) · [First use](https://github.com/joelbrownstein/quadratic-gravity/blob/aa39aa6e865b92fb3e04544558a0e21237bf73bc/sections/parent_theory.tex#L25) · Record

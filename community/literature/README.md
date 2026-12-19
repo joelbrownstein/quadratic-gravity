@@ -1,5 +1,7 @@
 # Quadratic gravity reading groups
 
+The [BIB-01 review](BIB-01-Review.md) adds ten teaching readings to the 76 in v9. See the [BIB-02 brief](BIB-02-Claude.md) for the follow-up. The v9 instructions below remain useful for replay on the original commit.
+
 Begin with [the reading paths](../pages/refsqg.md) or filter [the complete inventory](index.csv). The five pages are generated from the project's own sources. The first edition uses snapshot aa39aa6e865b92fb3e04544558a0e21237bf73bc. It contains 76 records, including one uncited background review. Each record has one teaching home and may lead across fields.
 
 ## What the labels mean
@@ -8,7 +10,7 @@ Begin with [the reading paths](../pages/refsqg.md) or filter [the complete inven
 - **Abstract** means the cited project note identifies an abstract check.
 - **Record** is the conservative default. It only relies on a bibliographic record, even where the reading list offers commentary.
 
-These labels describe prior checks. The teaching questions are editorial prompts. No new primary-text review or Valency Bond retrieval took place in this build. First use refers to the first explicit citation in the section files in main.tex order. DOI and arXiv links come from references.bib and have not been tested against live services. Repository links require access to the indicated revision.
+First use refers to the first explicit citation in the section files in main.tex order. The manuscript [references.bib](../../references.bib) remains authoritative for those citations. The [course supplement](references.bib) holds teaching-only additions. [metadata.json](metadata.json) supplies reviewed identifiers and journal years for the course. The original BibTeX links show the source before these additions. The supplement and review use GitHub main links and become available once merged. Other source links remain pinned to revision.txt.
 
 ## From Valency Bond to GitHub
 
@@ -41,8 +43,8 @@ The checker compares normalized DOI and version-independent arXiv IDs. CHECK MAN
 
 ## Accepting a reading
 
-1. Resolve title and identifiers against the primary source. Keep an existing BibTeX key when possible. Review additions to references.bib separately because the manuscript shares that file. A new entry can remain uncited. Update the relevant evidence map with precise locators and limitations.
-2. In [guide.txt](guide.txt) place one row per key under a heading of the form `# SPACE | Topic | lesson-slug`. Use `key | T L21 | question`. Grades R, A and T denote record, abstract and text. Optional source codes L, A, B and H denote LITERATURE_MAP, AI_RESEARCH_MAP, BLACK_HOLE_READING_LIST and HARTLE_COSMOLOGY_READING_LIST, followed by the line number. A and T grades require a source. Recheck affected locators when editing a map.
+1. Resolve title and identifiers against the primary source. Keep an existing BibTeX key when possible. Add teaching records to community/literature/references.bib. For manuscript promotion move the record to the root file and remove any redundant metadata overlay in the same change. Update the relevant evidence map with precise locators and limitations.
+2. In [guide.txt](guide.txt) place one row per key under a heading of the form `# SPACE | Topic | lesson-slug`. Use `key | T L21 | question`. Grades R, A and T denote record, abstract and text. Optional source codes L, A, B and H denote LITERATURE_MAP, AI_RESEARCH_MAP, BLACK_HOLE_READING_LIST and HARTLE_COSMOLOGY_READING_LIST, followed by the line number. V denotes BIB-01-Review.md. A and T grades require a source. Recheck affected locators when editing a map.
 3. After committing the source files, put that source commit ID in revision.txt before regenerating. This pins the links to the right BibTeX and TeX line numbers. The builder handles this repository's brace-delimited BibTeX fields, explicit section inputs and cite commands. Check new TeX macros, nested inputs and changed file formats manually.
 4. Build, test and inspect the generated changes. The offline reader supports per-paper search. Confluence gets static pages with the same readings and internal lesson links. Its native page search remains available.
 
@@ -56,9 +58,9 @@ python3 community/bridge.py bibliography-plan
 python3 community/bridge.py bibliography
 ```
 
-Review the live plan before typing PUBLISH. The bibliography scope includes five overview pages and five guides. It keeps QGM outside the operation. Use the current bridge for future deployments so older versions do not remove the new overview links.
+Review the live plan before typing PUBLISH. Review the five guides, then run the overviews and site scopes for changed reading counts. It keeps QGM outside the operation. Use the current bridge for future deployments so older versions do not remove the new overview links.
 
-## Audit coverage with Claude Code and Valency Bond
+## Original v9 audit with Claude Code and Valency Bond
 
 Begin with the [independent first pass](QG-Coverage-2026-12-19.md) and give Claude Code the [audit brief](QG-Bond-Audit.md). Run this in a checkout that contains the v9 audit files and has access to your existing Valency Bond MCP. The offline checker derives the work list from index.csv, leads.csv and audit-checks.csv. Adding a topic to guide.txt and rebuilding the index adds its historical and recent searches on the next run. Add known missing or disputed papers to audit-checks.csv as desired. Once matched by identifier they drop out of the separate checklist.
 

@@ -13,7 +13,8 @@ ROOT = COMM.parent
 REPO = 'https://github.com/joelbrownstein/quadratic-gravity/blob/'
 SNAP = 'aa39aa6e865b92fb3e04544558a0e21237bf73bc'
 MAPS = dict(L='LITERATURE_MAP.md', B='BLACK_HOLE_READING_LIST.md',
-            H='HARTLE_COSMOLOGY_READING_LIST.md', A='AI_RESEARCH_MAP.md')
+            H='HARTLE_COSMOLOGY_READING_LIST.md', A='AI_RESEARCH_MAP.md',
+            V='community/literature/BIB-01-Review.md')
 NAMES = dict(QG='Bibliography and reading paths', QGR='Renormalization bibliography',
              QGL='Computation and inference bibliography', QGB='Compact objects bibliography',
              QGC='Cosmology bibliography')
@@ -48,7 +49,7 @@ def bibtex(src):
             raise ValueError('Duplicate key '+key)
         chunk = src[head.end():starts[i+1].start() if i+1<len(starts) else None]
         fields = dict(line=src.count('\n',0,head.start())+1)
-        for m in re.finditer(r'\b(author|title|doi|eprint|url|year)\s*=\s*\{',chunk,re.I):
+        for m in re.finditer(r'\b(author|title|doi|eprint|url|year|erratum)\s*=\s*\{',chunk,re.I):
             depth = 1
             for j in range(m.end(),len(chunk)):
                 depth += (chunk[j]=='{') - (chunk[j]=='}')
@@ -83,7 +84,8 @@ def first_uses():
 
 def urls(rec):
     links = {}
-    for field,label,base in [('doi','DOI','https://doi.org/'),('eprint','arXiv','https://arxiv.org/abs/'),('url','Source','')]:
+    for field,label,base in [('doi','DOI','https://doi.org/'),('eprint','arXiv','https://arxiv.org/abs/'),
+                             ('erratum','Erratum','https://doi.org/'),('url','Source','')]:
         if field in rec:
             url = base + quote(rec[field],safe=':/._-')
             if not url.startswith('https://'):
@@ -94,11 +96,30 @@ def urls(rec):
     return links
 
 
+def course_records(manuscript, extra, metadata):
+    overlap = manuscript.keys() & extra.keys()
+    if overlap:
+        raise ValueError('Remove promoted readings from the course supplement '+str(overlap))
+    records = {k:dict(v) for k,v in (manuscript | extra).items()}
+    for key, edits in metadata.items():
+        if key not in manuscript or edits.keys()-{'year','doi','eprint'}:
+            raise ValueError('Unknown manuscript record or field '+key)
+        for field, value in edits.items():
+            if not value or (field=='year' and not re.fullmatch(r'\d{4}',value)):
+                raise ValueError('Invalid bibliographic value '+key)
+            if field!='year' and records[key].get(field):
+                raise ValueError('Remove redundant course metadata for '+key)
+            records[key][field] = value
+    return records
+
+
 def render():
     records = bibtex(read(ROOT/'references.bib'))
     uses = first_uses()
     if uses.keys()-records.keys():
         raise ValueError('Unknown citations '+str(uses.keys()-records.keys()))
+    extra = bibtex(read(HERE/'references.bib'))
+    records = course_records(records,extra,json.loads(read(HERE/'metadata.json')))
     spaces = json.loads(read(COMM/'spaces.json'))
     titles = {s:read(COMM/'pages'/(s+'.md')).splitlines()[0][2:].split(' | ')[-1]
               for _, *slugs in spaces.values() for s in slugs if not s.startswith('refs')}
@@ -127,9 +148,13 @@ def render():
             name, num = MAPS[ref[0]],int(ref[1:])
             if num<1 or num>len(read(ROOT/name).splitlines()):
                 raise ValueError('Invalid line '+ref)
-            note = f'{blob}{name}#L{num}'
+            revision = REPO+'main/' if ref[0]=='V' else blob
+            if ref[0]=='V' and f'[{key}]' not in read(ROOT/name).splitlines()[num-1]:
+                raise ValueError('Review locator moved for '+key)
+            note = f'{revision}{name}#L{num}'
         links = urls(rec)
-        bib = f"{blob}references.bib#L{rec['line']}"
+        directory = REPO+'main/community/literature/' if key in extra else blob
+        bib = f"{directory}references.bib#L{rec['line']}"
         first = blob+uses[key] if key in uses else ''
         meta = [f'[{key}]({bib})']+[f'[{k}]({v})' for k,v in links.items()]
         meta += [f'[First use]({first})' if first else 'Background reading',f'[{label}]({note})' if note else label]
@@ -152,6 +177,7 @@ def render():
               'Read Anderson et al. §§5–6 alongside Holdom on scale dependence in the [renormalization guide](refsqgr.md). '
               'Which step would need a new finite-volume matching calculation?',
               '', '## How to read the evidence',GUIDE,
+              f'[BIB-01 review]({REPO}main/community/literature/BIB-01-Review.md) · Ten new readings and the remaining search gaps.',
               f'[Prior Valency Bond search log]({REPO}{SNAP}/BOND_SEARCH_LOG.md) · [Project literature map]({blob}LITERATURE_MAP.md)']
     outputs = {}
     for k,body in pages.items():

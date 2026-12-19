@@ -16,7 +16,8 @@ else:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-FILES = [HERE/'index.csv', HERE/'leads.csv', HERE/'audit-checks.csv', ROOT/'references.bib']
+FILES = [HERE/'index.csv', HERE/'leads.csv', HERE/'audit-checks.csv', ROOT/'references.bib',
+         HERE/'references.bib', HERE/'metadata.json']
 STATES = {'done','partial','blocked','pending'}
 VERDICTS = {'bibliography','manuscript','update','covered','defer','exclude','unresolved'}
 LEVELS = {'record','abstract','text'}

@@ -61,7 +61,7 @@ class OverviewTest(unittest.TestCase):
         native = b.overview('QQG',targets=targets)
         ET.fromstring('<root xmlns:ac="urn:ac" xmlns:ri="urn:ri">'+native+'</root>')
         self.assertEqual({s[4:] for s in targets if s.startswith('home')},set(b.HOMES))
-        self.assertIn('5 courses · 31 lessons · 28 reproducible calculations · 76 readings',native)
+        self.assertIn('5 courses · 31 lessons · 28 reproducible calculations · 86 readings',native)
         self.assertNotIn('href="#',native)
         self.assertNotIn('roster',native.lower())
         self.assertNotIn('QG_TOKEN',native)
@@ -127,7 +127,7 @@ class OverviewTest(unittest.TestCase):
             ET.fromstring('<root xmlns:ac="urn:ac" xmlns:ri="urn:ri">'+body+'</root>')
             self.assertNotIn('href="#',body)
         bib = b.overview('BIB')
-        self.assertIn('76 readings',bib)
+        self.assertIn('86 readings',bib)
         for k in ('QG','QGR','QGL','QGB','QGC'):
             slug = 'refs'+k.lower()
             self.assertIn(b.title(slug),bib)
