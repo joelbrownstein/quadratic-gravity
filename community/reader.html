@@ -26,9 +26,49 @@ article[id^=refs] p{scroll-margin-top:95px}
 #results{max-height:22rem;overflow:auto}
 #results a{display:block;padding:12px 0;border-bottom:1px solid #c5d6ce}
 #results a span{display:block;color:#784326;font-size:12px}
+.directory{display:grid;gap:2px;margin-bottom:20px}
+.directory>b{font:700 11px/1.4 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#516e6a;margin:6px 10px}
+.directory a{display:flex;align-items:center;font-weight:500}
+.directory a b{width:50px;font:700 12px/1.5 system-ui;letter-spacing:.7px;color:#16716a}
+.directory a.active b{color:#ffce99}
+.directory a[href="#homeBIB"]{border:1px solid #83aaa3;margin-top:5px}
+.landing{--accent:#14635e;--mist:#e2efea}
+#homeQGR{--accent:#414585;--mist:#ecedf8}
+#homeQGL{--accent:#215d84;--mist:#e7f0f6}
+#homeQGB{--accent:#61447c;--mist:#efeaf5}
+#homeQGC{--accent:#944425;--mist:#f8eade}
+#homeQGM{--accent:#40565a;--mist:#e6ebeb}
+#homeBIB{--accent:#715025;--mist:#f3ebda}
+.landing .eyebrow{font:600 12px/1.65 system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin:0}
+.landing .eyebrow:before{content:"";display:inline-block;width:27px;height:4px;background:var(--accent);vertical-align:middle;margin-right:12px}
+.landing h1{font-size:clamp(36px,4.5vw,54px);margin:16px 0;max-width:22ch;text-wrap:balance}
+.landing h2{font-size:15px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-top:32px;padding:0;border:0}
+.landing .lead{margin-top:0}
+.landing a{color:var(--accent)}
+.landing .actions,.landing .reading,.landing .note,.landing .wayfinding{font:15px/1.65 system-ui}
+.landing .actions strong{background:var(--accent);color:white;display:inline-block;padding:10px 16px;border-radius:5px;margin:4px 0}
+.landing .actions strong a{color:white;text-decoration:none}
+.landing .actions strong a:hover{text-decoration:underline}
+.landing table{display:table;width:100%;border-collapse:separate;border-spacing:0 5px;font:16px/1.5 system-ui}
+.landing th,.landing td{border:none;text-align:left;vertical-align:middle;padding:14px;background:#f0f0e9}
+.landing th{width:36%;color:var(--accent);background:var(--mist);font-size:14px;font-weight:400}
+.landing th strong{font-size:16px}
+.landing th p,.landing td p{margin:0}
+.landing td a{font-size:14px}
+.landing blockquote{margin:12px 0 22px;border-left:4px solid var(--accent);background:var(--mist);padding:18px 24px}
+.landing blockquote p{margin:0}
+.landing blockquote p+p{margin-top:8px}
+.landing .wayfinding{border-top:1px solid #c9d1ca;padding:18px 0}
+@media(max-width:600px){.landing table,.landing tbody,.landing tr,.landing th,.landing td{display:block;width:100%}.landing tr{margin-bottom:12px}.landing h1{font-size:34px}.landing .actions strong{padding:8px}}
+.lesson-links{font:600 14px/1.8 system-ui;color:#819991;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 15px;margin:22px 0;background:#e8f0e9;border-radius:5px}
+.lesson-links a{text-decoration:none}
+.lesson-links a:hover,.lesson-links a:focus-visible{text-decoration:underline}
+.lesson-links+footer{margin-top:14px}
+h1+.lesson-links+p{font-size:1.16em;line-height:1.55;color:#2d5355}
+@media(max-width:550px){.lesson-links{font-size:0;gap:4px 0}.lesson-links a{font-size:14px;flex-basis:100%}}
 </style>
-<header><a href="#commons"><i>R²</i>Quadratic Gravity</a><small><a href="#refsqg">Bibliography ↗</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
-<div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all lessons"><p id="empty" hidden>No matching lesson</p><!--NAV--></nav><main><!--PAGES--></main></div>
+<header><a href="#homeQG"><i>R²</i>Quadratic Gravity</a><small><a href="#homeBIB">Bibliography</a> &nbsp; / &nbsp; <a href="#refsqg">Search papers</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
+<div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all pages"><p id="empty" hidden>No matching page</p><!--NAV--></nav><main><!--PAGES--></main></div>
 <script>
 const nav=document.querySelector('nav'), menu=document.querySelector('#menu'), search=document.querySelector('#search'), links=[...nav.querySelectorAll('a')], articles=[...document.querySelectorAll('article')];
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'Close':'Browse'}

@@ -1,0 +1,108 @@
+{
+  "QG": {
+    "name": "Quadratic Gravity Commons",
+    "headline": "What changes when gravity gets four derivatives?",
+    "intro": "Begin with a familiar prediction from general relativity. Add a curvature-squared term, then ask which quantities you could still measure the same way.",
+    "primary": ["course", "Join the six-meeting seminar"],
+    "secondary": ["questions", "Ask a scientist"],
+    "section": "Choose a blackboard",
+    "rows": [
+      ["homeQGR", "Renormalization", "Which coupling runs, and how would you measure it?"],
+      ["homeQGL", "Lattice field theory", "Can a simulation test a relation built into its action?"],
+      ["homeQGB", "Compact objects", "Which properties of a horizon reach a distant detector?"],
+      ["homeQGC", "Cosmology", "How does curvature drive inflation and seed structure?"]
+    ],
+    "feature": ["seminar", "First discussion", "A finite potential, infinite tides?", "Sketch the potential near the origin. Which derivative determines the relative acceleration of two nearby observers? Bring the sketch to the opening seminar."],
+    "extra": ["homeQGM", "Community stewardship"]
+  },
+  "QGR": {
+    "name": "Quantum Field Theory and Renormalization",
+    "headline": "Which scale moved?",
+    "intro": "Start with counterterms. Then follow a coupling from the subtraction scheme on paper to a measurement in a finite box.",
+    "primary": ["counting", "Derive the power count"],
+    "secondary": ["basis", "Translate curvature conventions"],
+    "section": "Follow the coupling",
+    "rows": [
+      ["running", "Define the scale", "Track what changes when you vary the subtraction point, the external momentum or the box size."],
+      ["flow", "Double the box", "Use a weak-coupling prediction to check the sign of the flow."],
+      ["debate", "Put two papers side by side", "Identify the object each author differentiates and the quantities held fixed."],
+      ["effective", "Set a validity range", "Decide where a truncated action can support a prediction."]
+    ],
+    "feature": ["identity", "Research seminar", "Can the fourth leg surprise us?", "Fix the normalization and cubic interaction from two- and three-point data. Reserve one four-point geometry. Which matching calculation would make a discrepancy meaningful?"],
+    "extra": ["poles", "Journal club on physical states"]
+  },
+  "QGL": {
+    "name": "Lattice Field Theory and Scientific Computing",
+    "headline": "Can a second group reproduce the signal?",
+    "intro": "Work from a free-field prediction toward an interacting measurement. Each lab asks what the code should return, what could fool us and when to stop.",
+    "primary": ["lattice", "Run the free-field checks"],
+    "secondary": ["paper", "Review the Paper I design"],
+    "section": "Plan a measurement",
+    "rows": [
+      ["tilt", "Measure a response", "Compare the curvature under a field tilt with the low-momentum two-point function."],
+      ["sampling", "Challenge a fast sampler", "Compare independent samples per unit cost and test whether each chain visits the same distribution."],
+      ["flow", "Design a volume pair", "Choose which parameters must match before comparing a box with one twice its size."]
+    ],
+    "feature": ["paper", "Methods discussion", "What would count as a failed prediction?", "Write one stopping rule before seeing the results. Bring an example where tighter statistical errors would leave the main systematic uncertainty untouched."],
+    "extra": ["identity", "Theory behind the four-point test"]
+  },
+  "QGB": {
+    "name": "Gravitation and Compact Objects",
+    "headline": "What can an observer learn about a horizon?",
+    "intro": "Trace a compact object from its boundary conditions to a signal at a detector. Along the way, distinguish the existence of a solution from its stability and visibility.",
+    "primary": ["holes", "Compare compact objects"],
+    "secondary": ["horizon", "Derive the horizon temperature"],
+    "section": "From geometry to a signal",
+    "rows": [
+      ["branches", "Examine the branches", "Which perturbation would grow, and what boundary conditions select it?"],
+      ["scales", "Check the length scales", "Compare a proposed force range with the radius of a stellar black hole."],
+      ["wave", "Follow the waveform", "Identify the calculation needed to turn an auxiliary field into a detector prediction."],
+      ["observer", "Change the observer", "Check whether a reported peak time depends on the extraction procedure."]
+    ],
+    "feature": ["branches", "Blackboard problem", "Three meanings of instability", "A saddle has a negative mode. A perturbation grows in time. A numerical evolution diverges. Which experiment or calculation could distinguish the three?"]
+  },
+  "QGC": {
+    "name": "Cosmology and the Quantum Universe",
+    "headline": "How far can one curvature term take us?",
+    "intro": "Follow the Starobinsky model from the scalar degree of freedom through inflation and reheating. Then ask what extra assumptions enter a prediction for the late universe.",
+    "primary": ["scalaron", "Find the scalaron"],
+    "secondary": ["inflation", "Calculate the inflationary observables"],
+    "section": "Three questions across cosmic time",
+    "rows": [
+      ["cosmos", "Initial state", "What does a de Sitter saddle select, and what would we still need to assign a probability?"],
+      ["reheating", "Expansion history", "How does the thermal history change the number of e-folds assigned to a pivot scale?"],
+      ["matching", "Structure formation", "Compare two universes with the same expansion rate and different growth histories."]
+    ],
+    "feature": ["inflation", "Calculation of the week", "Move the pivot by five e-folds", "Compare the leading predictions for the spectral tilt and tensor fraction at 50 and 55 e-folds. What information about reheating could narrow the interval?"],
+    "extra": ["running", "Return to running couplings"]
+  },
+  "QGM": {
+    "name": "Quadratic Gravity Management",
+    "headline": "Welcome a colleague into the right discussion",
+    "intro": "Use this space to coordinate research interests, seminar responsibilities and decisions. Keep personal details in the restricted register and confirm access separately.",
+    "primary": ["roster", "Open the member register"],
+    "secondary": ["management", "Review onboarding"],
+    "section": "Stewardship tasks",
+    "rows": [
+      ["hosts", "Host a working group", "Choose a question, a calculation lead and a second reader."],
+      ["decisions", "Document a decision", "Record the evidence, the responsible person and what would reopen the question."],
+      ["homeBIB", "Check the reading lists", "Find the relevant bibliography before proposing a new topic."]
+    ],
+    "feature": ["management", "Membership review", "An invitation or a choice?", "Keep startup assignments separate from groups a colleague has chosen to join. Ask which interests they want to share and verify the actual space permissions."]
+  },
+  "BIB": {
+    "name": "Bibliography",
+    "headline": "Find a paper by field",
+    "intro": "Open a reading guide for the paper, its discussion question and the passage that first cites it in the manuscript.",
+    "section": "Quick reference",
+    "rows": [
+      ["refsqg", "Foundations", "Classical limits, reviews and the transition to strong coupling"],
+      ["refsqgr", "Renormalization", "Counterterms, running couplings, the perfect square and physical states"],
+      ["refsqgl", "Lattice and inference", "Sampling, reproducibility, calibration and emulators"],
+      ["refsqgb", "Compact objects", "Horizon thermodynamics, stability, interiors and gravitational waves"],
+      ["refsqgc", "Cosmology", "Starobinsky inflation, initial states, reheating and expansion data"]
+    ],
+    "feature": ["debate", "Reading group", "Does running mean the same thing in two papers?", "Compare the definitions of scale and coupling before comparing the signs of two beta functions. Use the renormalization guide to find the papers on both sides."],
+    "note": "Record marks a bibliographic starting point. Abstract and Text indicate prior checks reported by the project. Text may cover selected passages. First use links to the manuscript source on GitHub."
+  }
+}

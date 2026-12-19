@@ -19,6 +19,8 @@ def build(out):
         code=code.replace(src,dest)
     replace("SPACES = json.loads((ROOT / 'spaces.json').read_text())",
             'SPACES = '+pprint.pformat(spaces,sort_dicts=False)+'\n')
+    replace("HOMES = json.loads((ROOT / 'overviews.json').read_text(encoding='utf-8'))",
+            'HOMES = '+pprint.pformat(json.loads((root/'overviews.json').read_text(encoding='utf-8')),sort_dicts=False)+'\n')
     replace("(ROOT / 'pages' / (slug + '.md')).read_text()", "PAGES[slug]")
     replace("(ROOT/'reader.html').read_text()", "READER")
     replace("if __name__ == '__main__':",

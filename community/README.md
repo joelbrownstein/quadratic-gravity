@@ -13,13 +13,62 @@ This directory accompanies the [manuscript repository](https://github.com/joelbr
 | QGC | [Cosmology](pages/universe.md) | Identify a matching assumption |
 | QGM | [Stewardship](pages/management.md) | Review assignments privately |
 
+## Update teaching page navigation
+
+The publisher adds links at the beginning and end of every academic teaching page. The space Overview and QG Commons open the assigned Confluence homepages. The bibliography opens the space's own reading guide. Inside QG the Commons is the Overview, so the two share a link. The offline reader uses local links for the same destinations.
+
+From the repository root with Python 3.11 or newer, run
+
+```bash
+python3 community/bridge.py navigation-plan
+python3 community/bridge.py navigation
+```
+
+The second command repeats the plan and asks for PUBLISH. Append `--space QGR` to either command for just the nine renormalization pages. On an unchanged v4 installation the full plan updates 31 pages, including 28 computational lessons and three introductory pages. A second run skips them all. It never creates pages or changes the seven homepages, bibliographies, management pages or roster.
+
+The update uses the complete rendered lesson body. It checks the previous publisher's content stamp and page revision before replacing the body. If a page has a manual edit or a different source edition, review it first. Finish any outstanding Confluence drafts before publishing. A missing bibliography stops the update. For an installation that predates the bibliographies, publish the reading guides and overviews first. Use this version of the publisher going forward to keep the navigation in subsequent updates.
+
+## Publish the seven space overviews
+
+Use Python 3.11 or newer. The [landing page content](overviews.json) feeds both the offline reader and the actual Confluence homepages. From this directory, run
+
+```bash
+python3 bridge.py preview --out preview.html
+python3 bridge.py overviews-plan
+python3 bridge.py overviews
+```
+
+The standalone publisher accepts the same commands. Pass `--space BIB` to either overview command for the [bibliography homepage](https://quadratic-gravity.atlassian.net/wiki/spaces/BIB/overview) alone. The ordinary page sync, launch and lesson commands leave homepages untouched. The BIB space must already exist. The offline reader provides custom styling and paper search. Confluence uses native headings, links, tables and quotations.
+
+| Space | First action |
+|---|---|
+| [QG](https://quadratic-gravity.atlassian.net/wiki/spaces/QG/overview) | Choose a question or join the seminar |
+| [QGR](https://quadratic-gravity.atlassian.net/wiki/spaces/QGR/overview) | Derive the power count and compare running couplings |
+| [QGL](https://quadratic-gravity.atlassian.net/wiki/spaces/QGL/overview) | Reproduce the free-field check |
+| [QGB](https://quadratic-gravity.atlassian.net/wiki/spaces/QGB/overview) | Compare compact objects and trace a waveform |
+| [QGC](https://quadratic-gravity.atlassian.net/wiki/spaces/QGC/overview) | Derive the scalaron and explore the inflationary plateau |
+| [QGM](https://quadratic-gravity.atlassian.net/wiki/spaces/QGM/overview) | Open the restricted register or review onboarding |
+| [BIB](https://quadratic-gravity.atlassian.net/wiki/spaces/BIB/overview) | Jump directly to any of the five academic reading guides |
+
+### Review before the first publication
+
+The plan looks up each space's assigned homepage ID and checks linked pages by exact title and space. Confirm that each displayed page ID, title and current version belongs to the intended space. REPLACE means the entire published homepage body will be replaced. Finish outstanding drafts before publishing. The [page update API](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-put) may reconcile or supersede a draft. The backup captures published content only.
+
+Type PUBLISH after reviewing the plan. The script rechecks the proposed changes and saves the prior bodies, IDs, titles and versions to a private timestamped folder under `~/.qg-overview-backups/`. Keep these files local. No page is renamed, reparented or deleted. The QGM homepage links to the roster without copying names or changing permissions. Check that access to QGM and the roster is restricted as intended. BIB contains no membership links.
+
+On an unchanged v3 installation, expect seven homepage writes on the first run and zero on the next run. On v2, a full overview run can also create up to five missing bibliography pages beneath existing course guides. Existing course pages are left intact. A BIB-only run needs all five guides already present. Bibliography counts reflect the guide sources in this release. If the live guides have local edits, reconcile those changes before publishing counts.
+
+### Recovery
+
+A missing destination, a course page serving as the homepage, or a later manual revision to a managed homepage stops the plan. Inspect that space and its history first. If needed, [assign a separate overview](https://support.atlassian.com/confluence-cloud/docs/set-up-your-space-homepage/) before retrying. The script preserves a small revision marker on each page to recognize its own updates. Remote writes happen one page at a time. After an interruption run the plan again to identify remaining changes. To undo a change, restore the prior published version from the individual page's history. A restore is a manual edit and may require reconciliation.
+
 ## Update the annotated bibliography
 
-Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v3.py bibliography`. The default command still targets calculations.
+Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v5.py bibliography`. The default command still targets calculations.
 
 ## Update the calculation lessons
 
-Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v3.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
+Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v5.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
 
 For a full first deployment, including provisioning and directory setup, select `launch` explicitly. For future maintenance, rebuild from these Markdown pages so a previous publisher cannot revert the new sections. The sample commands are teaching content only. Publishing never executes them.
 

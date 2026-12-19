@@ -80,7 +80,34 @@ def title(slug):
     return source(slug)[0].removeprefix('# ')
 
 
-def render(slug, members=None, local=False):
+def page_link(slug, label, local):
+    if local:
+        return f'<a href="#{escape(slug)}">{escape(label)}</a>'
+    if slug.startswith('home'):
+        dest = slug[4:]
+        if dest not in HOMES:
+            raise ValueError(dest)
+        return f'<a href="{SITE}/spaces/{dest}/overview">{escape(label)}</a>'
+    return inline(f'[{label}]({slug}.md)', False)
+
+
+def teaching_page(slug):
+    return INDEX[slug] != 'QGM' and not slug.startswith('refs')
+
+
+def lesson_navigation(slug, local):
+    key = INDEX[slug]
+    links = [('home'+key, 'QG Commons Overview' if key=='QG' else key+' Overview'),
+             ('refs'+key.lower(), key+' Bibliography')]
+    if key!='QG':
+        links.append(('homeQG','QG Commons'))
+    elif slug!='commons':
+        links.append(('commons','Full guide'))
+    attrs = ' class="lesson-links"' if local else ''
+    return f'<p{attrs}>'+' · '.join(page_link(dest,label,local) for dest,label in links)+'</p>'
+
+
+def render(slug, members=None, local=False, *, legacy=False):
     out, listing, code = [], False, False
     for line in source(slug)[1:] + ['']:
         if listing and not line.startswith('- '):
@@ -117,28 +144,237 @@ def render(slug, members=None, local=False):
         trail = ['[Commons](commons.md)'] if slug != 'commons' else []
         if root != slug and root != 'commons':
             trail.append(f'[{INDEX[slug]} overview]({root}.md)')
-        if trail:
+        if trail and (legacy or not teaching_page(slug)):
             out.insert(0, '<p>'+inline(' · '.join(trail),False)+'</p>')
         if slug == root:
             children = [s for s in SPACES[INDEX[slug]][2:]]
             out.append('<h2>In this space</h2><ul>'+''.join(
                 '<li>'+inline(f'[{title(s)}]({s}.md)',False)+'</li>' for s in children)+'</ul>')
+    if teaching_page(slug) and not legacy:
+        links = lesson_navigation(slug, local)
+        out = [links, *out, links]
     return ''.join(out)
+
+
+HOMES = json.loads((ROOT / 'overviews.json').read_text(encoding='utf-8'))
+
+
+def overview(key, local=False, targets=None):
+    """Render one homepage using native Confluence links or local reader anchors."""
+    spec = HOMES[key]
+    def link(slug, label):
+        if targets is not None:
+            targets.add(slug)
+        return page_link(slug,label,local)
+
+    def count(slug):
+        return sum('references.bib#L' in line for line in source(slug))
+
+    def para(content, style):
+        attr = f' class="{style}"' if local else ''
+        return f'<p{attr}>{content}</p>'
+
+    bib = key == 'BIB'
+    name = spec['name']
+    top = [link('homeQG', 'Commons')] if key != 'QG' else []
+    if not bib:
+        top.append(link('homeBIB', 'Bibliography index'))
+    if key in SPACES:
+        top.append(link(SPACES[key][1], 'Stewardship desk' if key=='QGM' else 'Full guide'))
+    heading = 'h1' if local else 'h2'
+    page = [para(f'<strong>{key} &#160; / &#160; {escape(name)}</strong>', 'eyebrow'),
+            f'<{heading}>{escape(spec["headline"])}</{heading}>',para(escape(spec['intro']),'lead')]
+    if bib:
+        total = sum(count(r[0]) for r in spec['rows'])
+        page.append(para(f'<strong>{total} readings</strong> · {len(spec["rows"])} guides · '+link('homeQG','Visit the Commons'),'actions'))
+    else:
+        page.append(para('<strong>'+link(*spec['primary'])+'</strong> &#160; · &#160; '+
+                         link(*spec['secondary']), 'actions'))
+        if 'refs'+key.lower() in INDEX:
+            slug = 'refs'+key.lower()
+            page.append(para(link(slug, f'{key} reading guide · {count(slug)} papers')+' &amp; '+link('homeBIB','all fields'), 'reading'))
+    page.append('<h2>'+escape(spec['section'])+'</h2>')
+    page.append('<table><tbody>')
+    for dest, label, detail in spec['rows']:
+        if bib:
+            k = INDEX[dest]
+            first = f'<strong>{link(dest, k+" · "+label)}</strong><br />{count(dest)} papers'
+            second = escape(detail)+'<br />'+link('home'+k, k+' overview')
+        else:
+            first = '<strong>'+link(dest,label)+'</strong>'
+            second = escape(detail)
+        page.append(f'<tr><th scope="row"><p>{first}</p></th><td><p>{second}</p></td></tr>')
+    page.append('</tbody></table>')
+    if 'note' in spec:
+        page.append(para(escape(spec['note']),'note'))
+    dest, section, label, detail = spec['feature']
+    page.append('<h2>'+escape(section)+'</h2>')
+    page.append('<blockquote><p><strong>'+link(dest,label)+'</strong></p><p>'+escape(detail)+'</p></blockquote>')
+    if 'extra' in spec:
+        top.append(link(*spec['extra']))
+    if not bib:
+        page.append(para(' · '.join(top),'wayfinding'))
+    elif local:
+        page.append(para(link('refsqg','Search all papers by author, topic or identifier'),'wayfinding'))
+    return ''.join(page)
+
+
+def get_space(key):
+    space = lookup('spaces',keys=key)
+    if not space or space.get('key')!=key or space.get('status')!='current' or not space.get('homepageId'):
+        raise RuntimeError(f'{key} needs a visible, current space and an assigned Overview page')
+    return space
+
+
+def read_home(key,space):
+    page_id = str(space['homepageId'])
+    doc = api('GET','pages/'+page_id,**{'body-format':'storage'})
+    if (str(doc.get('id'))!=page_id or str(doc.get('spaceId'))!=str(space['id'])
+            or doc.get('status')!='current' or not doc.get('title')
+            or not isinstance(doc.get('body',{}).get('storage',{}).get('value'),str)):
+        raise RuntimeError('Cannot verify the current homepage for '+key)
+    return doc
+
+
+def home_action(key,doc,body):
+    old = doc['body']['storage']['value']
+    revision = doc['version']['number']
+    tag = 'qg-home/'+key+'/'+hashlib.sha256(body.encode()).hexdigest()[:24]
+    if 'qg-v1/' in old:
+        raise RuntimeError(key+' uses a managed course page as its home. Assign a separate space homepage first.')
+    if 'qg-home/' not in old:
+        return 'REPLACE', tag
+    marks = re.findall(r'qg-home/[A-Z]+/[a-f0-9]{24}/[0-9]+',old)
+    if len(marks)!=1 or not re.fullmatch(f'qg-home/{key}/[a-f0-9]{{24}}/{revision}',marks[0]):
+        raise RuntimeError('Homepage edited outside this publisher. Review '+key+' in Confluence before proceeding.')
+    return ('SKIP' if marks[0]==tag+'/'+str(revision) else 'UPDATE'), tag
+
+
+def home_plan(selected=None):
+    keys = list(dict.fromkeys(selected or HOMES))
+    jobs, targets, spaces = [], set(), {}
+    for k in keys:
+        space = spaces[k] = get_space(k)
+        doc = read_home(k,space)
+        body = overview(k,targets=targets)
+        action,tag = home_action(k,doc,body)
+        print(action,k,repr(doc['title']),f"page={doc['id']} version={doc['version']['number']}",
+              f'{SITE}/spaces/{k}/overview')
+        jobs.append((action,k,doc,body,tag))
+    for k in sorted({s[4:] if s.startswith('home') else INDEX[s] for s in targets}-spaces.keys()):
+        spaces[k] = get_space(k)
+    missing, guides = [], []
+    for slug in sorted(targets):
+        if slug.startswith('home'):
+            continue
+        k = INDEX[slug]
+        space = spaces[k]
+        def find_page(s):
+            row = lookup('pages',**{'space-id':space['id'],'title':title(s),'status':'current'})
+            if row and (row.get('title')!=title(s) or str(row.get('spaceId'))!=str(space['id'])
+                        or str(row['id'])==str(space['homepageId']) or row.get('status')!='current'):
+                raise RuntimeError('Check conflicting destination '+title(s))
+            return row
+        if find_page(slug):
+            continue
+        if slug.startswith('refs') and k in keys:
+            parent = find_page(SPACES[k][1])
+            if parent:
+                guides.append((k,slug,space['id'],parent['id']))
+                print('CREATE',k,title(slug),'under',parent['id'])
+                continue
+        missing.append(k+' / '+title(slug))
+    if missing:
+        raise RuntimeError('Missing or inaccessible links. Check permissions and publish missing course pages first. '
+                           'For missing bibliographies run bibliography. '+', '.join(missing))
+    print('Checked',len(targets),'destinations. Planned',sum(j[0]!='SKIP' for j in jobs),
+          'homepage replacements or updates and',len(guides),'new reading guides.')
+    return jobs,guides
+
+
+def snapshot_homes(jobs,root):
+    # Homepage bodies may include private material. Keep them outside the repository.
+    directory = root/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+    directory.mkdir(mode=0o700,parents=True,exist_ok=False)
+    for action,k,doc,_,_ in jobs:
+        if action=='SKIP':
+            continue
+        fields = {name:doc[name] for name in ['id','spaceId','title','version','body']}
+        with os.fdopen(os.open(directory/(k+'.json'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w',encoding='utf-8') as f:
+            json.dump(fields,f,ensure_ascii=False,indent=2)
+    print('Private copies of published homepage bodies saved in',directory)
+    return directory
+
+
+def same_home(doc):
+    return (doc['id'],doc['spaceId'],doc['version']['number'],doc['title'],doc['body']['storage']['value'])
+
+
+def update_homes(selected=None,plan_only=False,backup_root=None):
+    jobs,guides = home_plan(selected)
+    todo = [j for j in jobs if j[0]!='SKIP']
+    if plan_only or not (todo or guides):
+        return
+    print('REPLACE overwrites the entire current Overview body. Finish or save outstanding drafts first.')
+    print('Page IDs and titles stay in place. Only the listed pages will be written.')
+    if input('Type PUBLISH to continue, or Enter to stop: ').strip()!='PUBLISH':
+        return
+    # Revalidate the complete write set before any write, then use optimistic version checks.
+    latest, additions = home_plan(selected)
+    if ([(a,k,same_home(d),t) for a,k,d,_,t in jobs]!=[(a,k,same_home(d),t) for a,k,d,_,t in latest]
+            or guides!=additions):
+        raise RuntimeError('The plan changed during review. Run overviews-plan again.')
+    if todo:
+        snapshot_homes(todo,backup_root or Path.home()/'.qg-overview-backups')
+    for k,slug,space_id,parent in guides:
+        body = render(slug)
+        stamp = 'qg-v1/'+slug+'/'+hashlib.sha256(body.encode()).hexdigest()[:24]
+        body += f'<p><sub>QG Commons · {stamp}/1</sub></p>'
+        created = api('POST','pages',dict(spaceId=space_id,parentId=parent,title=title(slug),status='current',
+                                          body=dict(representation='storage',value=body)))
+        print('Created',k,title(slug),created['id'])
+    for _,k,doc,body,tag in todo:
+        if same_home(read_home(k,get_space(k)))!=same_home(doc):
+            raise RuntimeError('Overview changed before writing '+k)
+        ver = doc['version']['number']+1
+        body += f'<p><sub>QG Commons · {tag}/{ver}</sub></p>'
+        payload = dict(id=doc['id'],spaceId=doc['spaceId'],title=doc['title'],status='current',
+                       version=dict(number=ver,message='Refresh '+k+' space overview'),
+                       body=dict(representation='storage',value=body))
+        api('PUT','pages/'+str(doc['id']),payload)
+        print('Saved',SITE+'/spaces/'+k+'/overview')
+    final, remaining = home_plan(selected)
+    if remaining or any(job[0]!='SKIP' for job in final):
+        raise RuntimeError('Verification incomplete. Check overviews-plan before retrying.')
+    print('Verified',len(final),'space homepages.')
 
 
 def preview(path, members):
     nav, pages = [], []
+    nav.append('<div class="directory"><b>Space overviews</b>')
+    for key,spec in HOMES.items():
+        label = dict(QG='Commons',QGR='Renormalization',QGL='Scientific computing',QGB='Compact objects',
+                     QGC='Cosmology',QGM='Stewardship',BIB='Bibliography')[key]
+        nav.append(f'<a href="#home{key}"><b>{key}</b> {label}</a>')
+        pages.append(f'<article class="landing" id="home{key}">{overview(key,True)}</article>')
+    nav.append('</div>')
     for key, (name, *slugs) in SPACES.items():
         nav.append(f'<details><summary><b>{key}</b> &nbsp; {escape(name)}</summary>')
         for i, slug in enumerate(slugs):
             heading = escape(title(slug))
-            label = heading.split(' | ')[-1] if i else 'Overview'
+            label = heading.split(' | ')[-1] if i else 'Full guide'
             nav.append(f'<a href="#{slug}">{label}</a>')
             next_link = (f'<a href="#{slugs[i+1]}">Next · {escape(title(slugs[i+1]).split(" | ")[-1])} →</a>'
                          if i+1<len(slugs) else '<a href="#commons">Back to Commons</a>')
-            pages.append(f'<article id="{slug}"><small><a href="#{slugs[0]}">{key} / {escape(name)}</a> &nbsp; · &nbsp; {i+1:02} / {len(slugs):02}</small>'
+            caption = f'{key} / {escape(name)}'
+            back = f'<a href="#home{key}">↑ {key} overview</a>'
+            if teaching_page(slug):
+                back = f'<a href="#{slug}">↑ Back to top</a>'
+            else:
+                caption = f'<a href="#home{key}">{caption}</a>'
+            pages.append(f'<article id="{slug}"><small>{caption} &#160; · &#160; {i+1:02} / {len(slugs):02}</small>'
                          f'<h1>{heading}</h1>{render(slug,members,True)}'
-                         f'<footer><a href="#{slugs[0]}">↑ {key} overview</a>{next_link}</footer></article>')
+                         f'<footer>{back}{next_link}</footer></article>')
         nav.append('</details>')
     html = (ROOT/'reader.html').read_text().replace('<!--NAV-->', ''.join(nav)).replace('<!--PAGES-->', ''.join(pages))
     Path(path).write_text(html,encoding='utf-8')
@@ -230,10 +466,19 @@ def bibliography_slugs():
             (s == SPACES[k][1] or s == 'refs'+k.lower())}
 
 
-def sync(mode, members=None, selected=None, approved=None, lessons=False, bibliography=False):
-    if lessons and bibliography:
+def page_stamp(slug,body):
+    return 'qg-v1/' + slug + '/' + hashlib.sha256(body.encode()).hexdigest()[:24]
+
+
+def sync(mode, members=None, selected=None, approved=None, lessons=False, bibliography=False, navigation=False):
+    if sum((lessons,bibliography,navigation))>1:
         raise ValueError('Choose one scope')
-    targets = bibliography_slugs() if bibliography else lesson_slugs() if lessons else set(INDEX)
+    if navigation:
+        targets = {s for s in INDEX if teaching_page(s)}
+    elif bibliography:
+        targets = bibliography_slugs()
+    else:
+        targets = lesson_slugs() if lessons else set(INDEX)
     bodies = {s:render(s,members) for s in targets if not selected or INDEX[s] in selected}
     if not bodies:
         raise ValueError('No matching pages in selected spaces')
@@ -255,6 +500,12 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False, biblio
         spaces[k] = space
         if mode == 'provision':
             continue
+        if navigation:
+            bib = title('refs'+k.lower())
+            guide = lookup('pages',**{'space-id':space['id'],'title':bib,'status':'current'})
+            if (not space.get('homepageId') or not guide or guide.get('title')!=bib
+                    or guide.get('spaceId')!=space['id'] or guide.get('id')==space['homepageId']):
+                raise RuntimeError(f'Check {k} Overview and {bib}. Run bibliography first if the guide is missing.')
         for slug in pages:
             if slug not in bodies:
                 continue
@@ -262,7 +513,9 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False, biblio
             if slug == 'roster' and old and not members:
                 print('PRESERVE existing roster · no private input')
                 continue
-            stamp = 'qg-v1/' + slug + '/' + hashlib.sha256(bodies[slug].encode()).hexdigest()[:24]
+            stamp = page_stamp(slug,bodies[slug])
+            if navigation and (not old or str(old['id'])==str(space['homepageId'])):
+                raise RuntimeError('Expected a separate, existing lesson for '+title(slug))
             op = 'CREATE'
             if old:
                 old = api('GET','pages/'+str(old['id']), **{'body-format':'storage'})
@@ -275,6 +528,8 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False, biblio
                     conflicts.append(slug)
                 else:
                     op = 'SKIP' if msg == stamp + revision else 'UPDATE'
+                    if navigation and op=='UPDATE' and msg!=page_stamp(slug,render(slug,legacy=True))+revision:
+                        raise RuntimeError('Lesson differs from the expected pre-navigation version. Review '+title(slug))
             print(op, k, title(slug))
             jobs.append((op,k,slug,old,stamp))
     # The QG seminar sits under the Commons, whose body is outside lesson updates.
@@ -322,8 +577,8 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False, biblio
 
 
 
-def verify(members=None, selected=None, lessons=False, bibliography=False):
-    jobs = sync('plan',members,selected,lessons=lessons,bibliography=bibliography)
+def verify(members=None, selected=None, lessons=False, bibliography=False, navigation=False):
+    jobs = sync('plan',members,selected,lessons=lessons,bibliography=bibliography,navigation=navigation)
     if any(op != 'SKIP' for op,*_ in jobs):
         raise RuntimeError('Remote differences remain. Review the plan before reapplying.')
     print('Verified',len(jobs),'page revisions. No updates pending.')
@@ -353,8 +608,9 @@ def update_bibliography(selected=None, plan_only=False):
 
 
 def update_pages(selected,plan_only,**scope):
-    print('Bibliographies and academic overviews.' if scope.get('bibliography') else 'Calculation lessons only.',
-          'Existing spaces. No management or roster changes.')
+    label = ('Navigation on existing teaching pages.' if scope.get('navigation') else
+             'Bibliographies and academic guides.' if scope.get('bibliography') else 'Calculation lessons only.')
+    print(label,'Existing spaces. No management or roster changes.')
     jobs = sync('plan',selected=selected,**scope)
     counts = {op:sum(j[0]==op for j in jobs) for op in ('CREATE','UPDATE','SKIP')}
     print('  '.join(f'{op} {n}' for op,n in counts.items()))
@@ -395,14 +651,26 @@ def launch(members=None, selected=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', nargs='?', default='lessons', choices=['bibliography','bibliography-plan','lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
+    parser.add_argument('mode', nargs='?', default='lessons', choices=['navigation','navigation-plan','overviews','overviews-plan','bibliography','bibliography-plan','lessons','lesson-plan','preview','inventory','plan','provision','apply','verify','launch'])
     parser.add_argument('--members',help='Private roster JSON outside the checkout')
-    parser.add_argument('--space',action='append',choices=list(SPACES),help='Repeat to narrow a remote sync')
+    parser.add_argument('--space',action='append',choices=list(HOMES),help='Repeat to narrow a remote sync')
     parser.add_argument('--out',default='preview.html')
     args = parser.parse_args()
+    homes = args.mode in ('overviews','overviews-plan')
+    if 'BIB' in (args.space or []) and not homes:
+        parser.error('BIB belongs to the overviews and overviews-plan commands only.')
+    if homes and args.members:
+        parser.error('Overview publishing never uses member data.')
+    navigation = args.mode in ('navigation','navigation-plan')
+    if navigation and (args.members or 'QGM' in (args.space or [])):
+        parser.error('Navigation excludes QGM and member data.')
     if args.mode not in ('preview','launch') and sys.stdin.isatty():
         credentials()
-    if args.mode in ('lessons','lesson-plan'):
+    if homes:
+        update_homes(args.space,plan_only=args.mode=='overviews-plan')
+    elif navigation:
+        update_pages(args.space,args.mode=='navigation-plan',navigation=True)
+    elif args.mode in ('lessons','lesson-plan'):
         if args.members:
             parser.error('The lesson update excludes member data.')
         update_lessons(args.space,plan_only=args.mode=='lesson-plan')

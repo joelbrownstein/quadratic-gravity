@@ -184,6 +184,69 @@ class TestBridge(unittest.TestCase):
             b.update_bibliography()
         self.assertFalse(self.writes)
 
+    def seed_prior_guides(self):
+        current = b.render
+        with patch('bridge.render',lambda s,m: current(s,m,legacy=True)):
+            b.sync('apply')
+        self.writes.clear()
+
+    def test_navigation_destinations(self):
+        self.assertEqual(sum(b.teaching_page(s) for s in b.INDEX),31)
+        for slug,k in b.INDEX.items():
+            if not b.teaching_page(slug):
+                self.assertEqual(b.render(slug),b.render(slug,legacy=True))
+                continue
+            for local in [True,False]:
+                links = b.lesson_navigation(slug,local)
+                body = b.render(slug,local=local)
+                self.assertTrue(body.startswith(links) and body.endswith(links))
+                self.assertEqual(body.count(links),2)
+                for dest in {k,'QG'}:
+                    href = '#home'+dest if local else b.SITE+'/spaces/'+dest+'/overview'
+                    self.assertEqual(links.count('href="'+href+'"'),1)
+                bib = 'refs'+k.lower()
+                if local:
+                    self.assertIn('href="#'+bib+'"',links)
+                else:
+                    self.assertIn('ri:space-key="'+k+'" ri:content-title="'+b.title(bib)+'"',links)
+
+    def test_navigation_upgrade(self):
+        self.seed_prior_guides()
+        original = {p['id']:p['version']['number'] for p in self.db.values()}
+        b.update_pages(None,True,navigation=True)
+        with patch('builtins.input',return_value=''):
+            b.update_pages(None,False,navigation=True)
+        self.assertFalse(self.writes)
+        with patch('builtins.input',return_value='PUBLISH'):
+            b.update_pages(['QGR'],False,navigation=True)
+            self.assertEqual(self.writes,['PUT']*9)
+            b.update_pages(None,False,navigation=True)
+        self.assertEqual(self.writes,['PUT']*31)
+        changed = {p['title'] for p in self.db.values() if p['version']['number']!=original[p['id']]}
+        self.assertEqual(changed,{b.title(s) for s in b.INDEX if b.teaching_page(s)})
+        self.writes.clear()
+        b.update_pages(None,False,navigation=True)
+        self.assertFalse(self.writes)
+
+    def test_navigation_missing_or_changed(self):
+        self.seed_prior_guides()
+        for slug in ('refsqgr','identity'):
+            i = next(i for i,row in self.db.items() if row['title']==b.title(slug))
+            page = self.db.pop(i)
+            with self.assertRaises(RuntimeError):
+                b.sync('apply',navigation=True)
+            self.db[i] = page
+        page['version']['number']+=1
+        with self.assertRaises(RuntimeError):
+            b.sync('apply',navigation=True)
+        page['version']['number']-=1
+        old = b.page_stamp('identity',b.render('identity',legacy=True))
+        storage = page['body']['storage']
+        storage['value'] = storage['value'].replace(old,b.page_stamp('identity','other edition'))
+        with self.assertRaises(RuntimeError):
+            b.sync('apply',navigation=True)
+        self.assertFalse(self.writes)
+
     def test_lesson_scope(self):
         lessons=b.lesson_slugs()
         self.assertEqual(len(lessons),28)
