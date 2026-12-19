@@ -57,3 +57,28 @@ python3 community/bridge.py bibliography
 ```
 
 Review the live plan before typing PUBLISH. The bibliography scope includes five overview pages and five guides. It keeps QGM outside the operation. Use the current bridge for future deployments so older versions do not remove the new overview links.
+
+## Audit coverage with Claude Code and Valency Bond
+
+Begin with the [independent first pass](QG-Coverage-2026-12-19.md) and give Claude Code the [audit brief](QG-Bond-Audit.md). Run this in a checkout that contains the v9 audit files and has access to your existing Valency Bond MCP. The offline checker derives the work list from index.csv, leads.csv and audit-checks.csv. Adding a topic to guide.txt and rebuilding the index adds its historical and recent searches on the next run. Add known missing or disputed papers to audit-checks.csv as desired. Once matched by identifier they drop out of the separate checklist.
+
+A report covers a particular bibliography snapshot. The checker verifies its fingerprint, task set, query references, required fields, normalized identifiers and potential title collisions. Review the notes for actual search quality. A clean check cannot establish the absence of unseen papers. The checker does not contact Bond, import records, edit the manuscript or publish pages. Exit 0 indicates no open task flags, 1 invalid input and 2 documented open checks for a valid invocation.
+
+The repository owner can review and share the two returned files from the root of the checkout. Substitute the chosen report number if needed. Check that no unrelated files are staged before committing.
+
+```bash
+python3 community/literature/audit.py check community/literature/inbox/BIB-01.json
+git add -- community/literature/inbox/BIB-01.md community/literature/inbox/BIB-01.json
+git diff --cached --stat
+git diff --cached -- community/literature/inbox/
+```
+
+After reviewing the evidence, record it on your working branch. For independent review in a session without GitHub access, share the resulting ZIP.
+
+```bash
+git commit -m "Record Valency Bond coverage audit BIB-01"
+git push -u origin HEAD
+git archive --format=zip -o BIB-01-return.zip HEAD community/literature/inbox/BIB-01.md community/literature/inbox/BIB-01.json
+```
+
+Review additions separately using the acceptance steps above. Treat cross-field works as a single bibliographic record with multiple teaching uses. Preserve unresolved queries and recheck them even when their publication date falls outside the next search window.
