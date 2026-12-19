@@ -2,6 +2,7 @@
 import argparse
 from functools import lru_cache
 import getpass
+import netrc
 import sys
 import time
 from urllib.error import URLError
@@ -107,7 +108,33 @@ def lesson_navigation(slug, local):
     return f'<p{attrs}>'+' · '.join(page_link(dest,label,local) for dest,label in links)+'</p>'
 
 
-def render(slug, members=None, local=False, *, legacy=False):
+def course_order(key):
+    """Academic pages in the same order as the reader and the Confluence space guide."""
+    return [slug for slug in SPACES[key][1:] if teaching_page(slug)]
+
+
+def course_footer(slug, local):
+    key = INDEX[slug]
+    order = course_order(key)
+    pos = order.index(slug)
+    def step(dest, direction):
+        name = title(dest).split(' | ')[-1]
+        return page_link(dest, direction+' · '+name, local)
+    actions = []
+    if pos:
+        actions.append(step(order[pos-1],'← Previous'))
+    if pos+1 < len(order):
+        actions.append(step(order[pos+1],'Next →'))
+    elif pos:
+        actions.append(page_link(order[0],'Restart course ↺',local))
+    progress = f'{key} · Lesson {pos+1} of {len(order)}'
+    if local:
+        return (f'<div class="course-steps"><strong>{progress}</strong>'
+                +''.join(actions)+'</div>')
+    return f'<hr /><p><strong>{progress}</strong></p><p>'+' &#160; · &#160; '.join(actions)+'</p>'
+
+
+def render(slug, members=None, local=False, *, legacy=False, steps=True):
     out, listing, code = [], False, False
     for line in source(slug)[1:] + ['']:
         if listing and not line.startswith('- '):
@@ -152,6 +179,8 @@ def render(slug, members=None, local=False, *, legacy=False):
                 '<li>'+inline(f'[{title(s)}]({s}.md)',False)+'</li>' for s in children)+'</ul>')
     if teaching_page(slug) and not legacy:
         links = lesson_navigation(slug, local)
+        if steps:
+            out.append(course_footer(slug,local))
         out = [links, *out, links]
     return ''.join(out)
 
@@ -364,17 +393,18 @@ def preview(path, members):
             heading = escape(title(slug))
             label = heading.split(' | ')[-1] if i else 'Full guide'
             nav.append(f'<a href="#{slug}">{label}</a>')
-            next_link = (f'<a href="#{slugs[i+1]}">Next · {escape(title(slugs[i+1]).split(" | ")[-1])} →</a>'
-                         if i+1<len(slugs) else '<a href="#commons">Back to Commons</a>')
             caption = f'{key} / {escape(name)}'
-            back = f'<a href="#home{key}">↑ {key} overview</a>'
             if teaching_page(slug):
-                back = f'<a href="#{slug}">↑ Back to top</a>'
+                position = f'Lesson {i+1} of {len(course_order(key))}'
+                foot = f'<footer><a href="#{slug}">↑ Back to top</a></footer>'
             else:
                 caption = f'<a href="#home{key}">{caption}</a>'
-            pages.append(f'<article id="{slug}"><small>{caption} &#160; · &#160; {i+1:02} / {len(slugs):02}</small>'
-                         f'<h1>{heading}</h1>{render(slug,members,True)}'
-                         f'<footer>{back}{next_link}</footer></article>')
+                position = 'Bibliography' if slug.startswith('refs') else f'{i+1:02} / {len(slugs):02}'
+                onward = (f'<a href="#{slugs[i+1]}">Next · {escape(title(slugs[i+1]).split(" | ")[-1])} →</a>'
+                          if i+1<len(slugs) else '<a href="#homeQG">Back to Commons</a>')
+                foot = f'<footer><a href="#home{key}">↑ {key} overview</a>{onward}</footer>'
+            pages.append(f'<article id="{slug}"><small>{caption} &#160; · &#160; {position}</small>'
+                         f'<h1>{heading}</h1>{render(slug,members,True)}{foot}</article>')
         nav.append('</details>')
     html = (ROOT/'reader.html').read_text().replace('<!--NAV-->', ''.join(nav)).replace('<!--PAGES-->', ''.join(pages))
     Path(path).write_text(html,encoding='utf-8')
@@ -398,10 +428,9 @@ def endpoint(scoped):
 
 
 def api(method, route, data=None, **query):
-    if not os.getenv('QG_EMAIL') or not os.getenv('QG_TOKEN'):
-        raise RuntimeError('Credentials missing. Run python3 bridge.py launch for a private prompt.')
-    url = endpoint(os.getenv('QG_SCOPED')=='1') + '/api/v2/' + route + ('?' + urlencode(query) if query else '')
-    auth = os.environ['QG_EMAIL'] + ':' + os.environ['QG_TOKEN']
+    email, token, scoped = credentials()
+    url = endpoint(scoped) + '/api/v2/' + route + ('?' + urlencode(query) if query else '')
+    auth = email + ':' + token
     req = Request(url, method=method, data=json.dumps(data).encode() if data else None,
                   headers={'Authorization':'Basic '+base64.b64encode(auth.encode()).decode(),
                            'Accept':'application/json','Content-Type':'application/json'})
@@ -528,8 +557,11 @@ def sync(mode, members=None, selected=None, approved=None, lessons=False, biblio
                     conflicts.append(slug)
                 else:
                     op = 'SKIP' if msg == stamp + revision else 'UPDATE'
-                    if navigation and op=='UPDATE' and msg!=page_stamp(slug,render(slug,legacy=True))+revision:
-                        raise RuntimeError('Lesson differs from the expected pre-navigation version. Review '+title(slug))
+                    if navigation and op=='UPDATE':
+                        # Accept the published bodies from v5 (links) and v4 (original trail).
+                        prior = [render(slug,steps=False),render(slug,legacy=True)]
+                        if msg not in {page_stamp(slug,body)+revision for body in prior}:
+                            raise RuntimeError('Lesson differs from the expected prior versions. Review '+title(slug))
             print(op, k, title(slug))
             jobs.append((op,k,slug,old,stamp))
     # The QG seminar sits under the Commons, whose body is outside lesson updates.
@@ -587,16 +619,52 @@ def verify(members=None, selected=None, lessons=False, bibliography=False, navig
             print(k,SITE+'/spaces/'+k+'/pages/'+str(remote['id']))
 
 
+def tenant_login():
+    """Look up only the exact tenant. Never use a default or another site's login."""
+    host = urlsplit(SITE).hostname
+    try:
+        # Passing no filename enables the standard library's POSIX security checks.
+        entry = netrc.netrc().hosts.get(host)
+    except FileNotFoundError:
+        return None
+    except (netrc.NetrcParseError, OSError, UnicodeError):
+        # Parser error messages may contain a token taken from a malformed file.
+        raise RuntimeError('Cannot read ~/.netrc safely. Check its syntax and ownership, '
+                           'then run chmod 600 ~/.netrc on macOS.') from None
+    if entry is None:
+        return None
+    login, _, password = entry
+    if not login or login == 'anonymous' or not password:
+        raise RuntimeError(f'Check the login and password fields for {host} in ~/.netrc.')
+    return login, password
+
+
+@lru_cache(maxsize=1)
 def credentials():
+    """Keep credentials in this process. Complete environment pairs override the local file."""
     print('Target', SITE,flush=True)
-    if not os.getenv('QG_EMAIL'):
-        os.environ['QG_EMAIL'] = input('Atlassian account email: ').strip()
-    if not os.getenv('QG_TOKEN'):
-        if not sys.stdin.isatty():
-            raise RuntimeError('A terminal is required for the private token prompt.')
-        scoped = input('Token with scopes? [Y/n] ').strip().lower()
-        os.environ['QG_SCOPED'] = '0' if scoped in ('n','no') else '1'
-        os.environ['QG_TOKEN'] = getpass.getpass('Atlassian API token (hidden): ').strip()
+    email, token = os.getenv('QG_EMAIL'), os.getenv('QG_TOKEN')
+    if email and token:
+        return email, token, os.getenv('QG_SCOPED')=='1'
+    if not token:
+        pair = tenant_login()
+        if pair:
+            if email and email != pair[0]:
+                raise RuntimeError('QG_EMAIL conflicts with the tenant login. Unset QG_EMAIL to use ~/.netrc.')
+            print('Using ~/.netrc for this site (unscoped token).')
+            return pair[0], pair[1], False
+    if not sys.stdin.isatty():
+        raise RuntimeError('Supply a machine entry for '+urlsplit(SITE).hostname+
+                           ' in ~/.netrc or set QG_EMAIL and QG_TOKEN.')
+    if not email:
+        email = input('Atlassian account email: ').strip()
+    scoped = os.getenv('QG_SCOPED')=='1'
+    if not token:
+        scoped = input('Token with scopes? [Y/n] ').strip().lower() not in ('n','no')
+        token = getpass.getpass('Atlassian API token (hidden): ').strip()
+    if not email or not token:
+        raise RuntimeError('Atlassian login or token missing.')
+    return email, token, scoped
 
 
 def update_lessons(selected=None, plan_only=False):
@@ -664,8 +732,6 @@ def main():
     navigation = args.mode in ('navigation','navigation-plan')
     if navigation and (args.members or 'QGM' in (args.space or [])):
         parser.error('Navigation excludes QGM and member data.')
-    if args.mode not in ('preview','launch') and sys.stdin.isatty():
-        credentials()
     if homes:
         update_homes(args.space,plan_only=args.mode=='overviews-plan')
     elif navigation:

@@ -13,6 +13,16 @@ This directory accompanies the [manuscript repository](https://github.com/joelbr
 | QGC | [Cosmology](pages/universe.md) | Identify a matching assumption |
 | QGM | [Stewardship](pages/management.md) | Review assignments privately |
 
+## Local Atlassian login
+
+The publisher reads an existing unscoped API token from the exact machine entry for `quadratic-gravity.atlassian.net` in `~/.netrc`. The login field holds the account email and the password field holds the API token. Keep the file private and outside the checkout. On macOS, run `chmod 600 ~/.netrc` if needed. Use the hostname alone, without a scheme or path. The publisher ignores default entries and other machines.
+
+A complete QG_EMAIL and QG_TOKEN environment pair takes precedence for CI or an explicit override. QG_SCOPED=1 selects the gateway only for environment credentials. The local file uses the direct tenant endpoint. Unset stale overrides before using the file. Without an applicable entry or environment pair, an interactive terminal can still ask for credentials. A malformed or insecure file produces an error. The offline preview reads no credentials. The PUBLISH confirmation remains in place.
+
+## Self-guided courses
+
+Every teaching page shows its position and links to the preceding and following lesson in the same space. The opening page has a Next link. The final page offers Previous and Restart course. Edit the page order in spaces.json to resequence a course. The space guide counts as lesson one. Bibliographies remain available in the navigation bar and stay outside the lesson sequence. Management pages are excluded.
+
 ## Update teaching page navigation
 
 The publisher adds links at the beginning and end of every academic teaching page. The space Overview and QG Commons open the assigned Confluence homepages. The bibliography opens the space's own reading guide. Inside QG the Commons is the Overview, so the two share a link. The offline reader uses local links for the same destinations.
@@ -24,7 +34,7 @@ python3 community/bridge.py navigation-plan
 python3 community/bridge.py navigation
 ```
 
-The second command repeats the plan and asks for PUBLISH. Append `--space QGR` to either command for just the nine renormalization pages. On an unchanged v4 installation the full plan updates 31 pages, including 28 computational lessons and three introductory pages. A second run skips them all. It never creates pages or changes the seven homepages, bibliographies, management pages or roster.
+The second command repeats the plan and asks for PUBLISH. Append `--space QGR` to either command for just the nine renormalization pages. On an unchanged v4 or v5 installation the full plan updates 31 pages, including 28 computational lessons and three introductory pages. A second run skips them all. It never creates pages or changes the seven homepages, bibliographies, management pages or roster.
 
 The update uses the complete rendered lesson body. It checks the previous publisher's content stamp and page revision before replacing the body. If a page has a manual edit or a different source edition, review it first. Finish any outstanding Confluence drafts before publishing. A missing bibliography stops the update. For an installation that predates the bibliographies, publish the reading guides and overviews first. Use this version of the publisher going forward to keep the navigation in subsequent updates.
 
@@ -64,17 +74,17 @@ A missing destination, a course page serving as the homepage, or a later manual 
 
 ## Update the annotated bibliography
 
-Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v5.py bibliography`. The default command still targets calculations.
+Read the [field guides](pages/refsqg.md) and [Valency Bond handoff](literature/README.md). From community/ run `python3 bridge.py bibliography-plan` for a read-only check, then `python3 bridge.py bibliography` to review and apply. A complete unchanged v2 site should show five creates and five overview updates. The standalone equivalent is `python3 qg_publish_v6.py bibliography`. The default command still targets calculations.
 
 ## Update the calculation lessons
 
-Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v5.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
+Run `python3 bridge.py lessons` from community/ or run the bundled `python3 qg_publish_v6.py` from its download directory. The default command lists and upserts only the 28 pages containing the heading “Reproduce this calculation” in existing academic spaces. Append `--space QGR` to limit the update to the nine theory pages. Use `lesson-plan` for a read-only run. Enter PUBLISH only after checking the proposed titles, space IDs and counts. After updating the bibliography, run the lesson plan to check for remaining changes. A fresh second run should skip all 28. Missing lessons can be created under an existing course index. If a space is missing, the operation stops. QGM, its roster, other pages and existing homepages are outside this update.
 
 For a full first deployment, including provisioning and directory setup, select `launch` explicitly. For future maintenance, rebuild from these Markdown pages so a previous publisher cannot revert the new sections. The sample commands are teaching content only. Publishing never executes them.
 
 ## Publish the teaching collection
 
-From the repository root on macOS, run `bash Publish-QG.command`. On other systems use Python 3.11 or newer in this directory and run `python3 bridge.py launch`. The full launcher prompts for the account email and token if unset. The target is fixed to [the QG wiki](https://quadratic-gravity.atlassian.net/wiki). The token stays in the local process. Keep tokens out of chat, Git and command arguments.
+From the repository root on macOS, run `bash Publish-QG.command`. On other systems use Python 3.11 or newer in this directory and run `python3 bridge.py launch`. The launcher uses the local login rules above. The target is fixed to [the QG wiki](https://quadratic-gravity.atlassian.net/wiki). The token stays in the local process. Keep tokens out of chat, Git and command arguments.
 
 For a [scoped token](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/), use read:space:confluence and read:page:confluence for planning. Add write:page:confluence for publication. Only provisioning uses write:space:confluence. The account also needs site permissions. The client looks up the tenant cloud ID and uses the Atlassian API gateway for scoped tokens. Unscoped site tokens use the tenant endpoint. For unattended runs provide QG_EMAIL, QG_TOKEN and QG_SCOPED (1 for scoped, 0 for site token) through your secret manager.
 

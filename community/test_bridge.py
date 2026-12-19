@@ -247,6 +247,39 @@ class TestBridge(unittest.TestCase):
             b.sync('apply',navigation=True)
         self.assertFalse(self.writes)
 
+    def test_v5_courses_upgrade(self):
+        current = b.render
+        with patch('bridge.render',lambda s,m: current(s,m,steps=False)):
+            b.sync('apply')
+        self.writes.clear()
+        with patch('builtins.input',return_value='PUBLISH'):
+            b.update_pages(None,False,navigation=True)
+        self.assertEqual(self.writes,['PUT']*31)
+        self.writes.clear()
+        b.update_pages(None,False,navigation=True)
+        self.assertFalse(self.writes)
+
+    def test_course_order(self):
+        ns = {'ri':'ri'}
+        for key,count in dict(QG=4,QGR=9,QGL=5,QGB=7,QGC=6,QGM=0).items():
+            course = b.course_order(key)
+            self.assertEqual(len(course),count)
+            for i,slug in enumerate(course):
+                expected = ([course[i-1]] if i else [])+[course[(i+1)%count]]
+                footer = b.course_footer(slug,False)
+                self.assertIn(f'{key} · Lesson {i+1} of {count}',footer)
+                self.assertEqual('← Previous' in footer,i>0)
+                self.assertEqual('Next →' in footer,i+1<count)
+                self.assertEqual('Restart course' in footer,i+1==count)
+                remote = ET.fromstring('<r xmlns:ac="ac" xmlns:ri="ri">'+footer+'</r>')
+                links = remote.findall('.//ri:page',ns)
+                self.assertEqual([p.get('{ri}content-title') for p in links],[b.title(s) for s in expected])
+                self.assertTrue(all(p.get('{ri}space-key')==key for p in links))
+                local = ET.fromstring(b.course_footer(slug,True))
+                self.assertEqual([a.get('href') for a in local.findall('a')],['#'+s for s in expected])
+                self.assertEqual(b.render(slug).count(footer),1)
+                self.assertEqual(b.render(slug).replace(footer,''),b.render(slug,steps=False))
+
     def test_lesson_scope(self):
         lessons=b.lesson_slugs()
         self.assertEqual(len(lessons),28)

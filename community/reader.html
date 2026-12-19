@@ -66,6 +66,14 @@ article[id^=refs] p{scroll-margin-top:95px}
 .lesson-links+footer{margin-top:14px}
 h1+.lesson-links+p{font-size:1.16em;line-height:1.55;color:#2d5355}
 @media(max-width:550px){.lesson-links{font-size:0;gap:4px 0}.lesson-links a{font-size:14px;flex-basis:100%}}
+.course-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:36px 0 0;padding-top:16px;border-top:2px solid #b45b2e;font:600 15px/1.45 system-ui}
+.course-steps strong{grid-column:1/-1;color:#93451d;letter-spacing:1.4px;font-size:12px;text-transform:uppercase}
+.course-steps a{display:flex;align-items:center;padding:14px 16px;border:1px solid #c2d3cc;border-radius:6px;text-decoration:none}
+.course-steps a:last-child{grid-column:2;justify-content:flex-end;text-align:right;background:#145b56;color:white}
+.course-steps a:hover,.course-steps a:focus-visible{text-decoration:underline}
+.course-steps+.lesson-links{margin:14px 0}
+.course-steps~footer{border:0;padding-top:0}
+@media(max-width:600px){.course-steps{grid-template-columns:1fr}.course-steps a:last-child{grid-column:1}}
 </style>
 <header><a href="#homeQG"><i>R²</i>Quadratic Gravity</a><small><a href="#homeBIB">Bibliography</a> &nbsp; / &nbsp; <a href="#refsqg">Search papers</a></small><button id="menu" aria-expanded="false" aria-controls="nav">Browse</button></header>
 <div class="wrap"><nav id="nav" aria-label="Courses"><input id="search" type="search" aria-label="Search lessons" placeholder="Search all pages"><p id="empty" hidden>No matching page</p><!--NAV--></nav><main><!--PAGES--></main></div>
